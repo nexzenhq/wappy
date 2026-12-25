@@ -15,9 +15,10 @@ const DomainRow = ({ group }: { group: DomainGroup }) => {
     .join(" · ");
   return (
     <li className="border-b border-cream/10 py-1.5 last:border-0">
-      <div className="flex items-baseline gap-2">
+      {/* Stats wrap below the domain when both don't fit on one line. */}
+      <div className="flex flex-wrap items-baseline gap-x-2">
         <span
-          className="truncate font-semibold tracking-tight"
+          className="max-w-full truncate font-semibold tracking-tight"
           title={group.hosts.join("\n")}
         >
           {group.domain}

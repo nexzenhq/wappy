@@ -63,7 +63,10 @@ export const SecurityView = ({
               <span className="shrink-0 font-semibold tracking-tight">
                 {check.label}
               </span>
-              <span className="ml-auto truncate pl-2 text-right text-[11px] text-cream/55">
+              <span
+                className="ml-auto truncate pl-2 text-right text-[11px] text-cream/55"
+                title={check.detail}
+              >
                 {check.detail}
               </span>
             </li>

@@ -18,7 +18,11 @@ export const ScrollArea = ({
     {...props}
   >
     <BaseScrollArea.Viewport className="max-h-[inherit] w-full rounded-[inherit]">
-      <BaseScrollArea.Content>{children}</BaseScrollArea.Content>
+      {/* Base UI sizes content to fit-content for horizontal scrolling; we
+          only scroll vertically, so long text must truncate, not widen. */}
+      <BaseScrollArea.Content style={{ minWidth: 0 }}>
+        {children}
+      </BaseScrollArea.Content>
     </BaseScrollArea.Viewport>
     <BaseScrollArea.Scrollbar className="my-1 mr-0.5 flex w-1.5 touch-none opacity-0 transition-opacity select-none data-hovering:opacity-100 data-scrolling:opacity-100">
       <BaseScrollArea.Thumb className="relative flex-1 rounded-full bg-cream/25 transition-colors hover:bg-cream/40 active:bg-cream/50" />

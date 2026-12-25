@@ -104,7 +104,7 @@ const TechCard = ({
       aria-label={tech.name}
       tabIndex={-1}
       data-tech-card=""
-      className="absolute z-20 m-0 flex flex-col gap-2.5 rounded-xl border-0 bg-[#1d1510] p-3 text-[11.5px] text-cream shadow-xl ring-1 ring-cream/12 outline-none [view-transition-name:tech-card]"
+      className="absolute z-20 m-0 flex flex-col gap-2.5 rounded-xl border-0 bg-[#111830] p-3 text-[11.5px] text-cream shadow-xl ring-1 ring-cream/12 outline-none [view-transition-name:tech-card]"
       style={{ top: card.top, left: card.left, width: CARD_WIDTH }}
     >
       <div className="flex items-start gap-2.5">
