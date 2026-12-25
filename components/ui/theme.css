@@ -1,0 +1,21 @@
+@import "tailwindcss" source(none);
+@source "../../entrypoints";
+@source "..";
+
+@theme {
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+  }
+  button,
+  [role="switch"] {
+    cursor: pointer;
+  }
+}
+/* Chrome sets a separate default font size on extension pages. */
+body {
+  @apply text-sm;
+}

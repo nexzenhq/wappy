@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "jsPlugins": ["./oxlint-plugin-wappy.mjs"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "wappy/no-unreasoned-state-sync": "error"
+  },
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "builtin": true,
+    "browser": true
+  },
+  "ignorePatterns": [".wxt/**", ".output/**"]
+}
