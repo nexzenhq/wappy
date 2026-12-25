@@ -27,6 +27,7 @@ export default defineConfig({
     name: "Wappy",
     description: "Lightweight, open-source tech stack detector.",
     // Detect on click only: no host permissions, no install warning.
-    permissions: ["activeTab", "scripting"],
+    // unlimitedStorage (also warning-free) lets "keep forever" history grow.
+    permissions: ["activeTab", "scripting", "storage", "unlimitedStorage"],
   },
 });

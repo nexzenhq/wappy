@@ -12,7 +12,28 @@
   --color-good: #7ed99b;
   --color-warn: #ffc271;
   --color-bad: #ff7a6b;
+  --color-iris: #6f86e8;
   --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* A 0.4s spring with a slight bounce (from cutsy). */
+  --ease-glide: linear(
+    0,
+    0.097,
+    0.29,
+    0.491,
+    0.662,
+    0.792,
+    0.881,
+    0.939,
+    0.974,
+    0.993,
+    1.002,
+    1.006,
+    1.006,
+    1.005,
+    1.004,
+    1.003,
+    1
+  );
 }
 
 @layer base {

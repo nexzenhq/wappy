@@ -86,7 +86,9 @@ export const SecurityView = ({
                   <span className="font-mono text-[11px] text-cream/60">
                     {header}
                   </span>
-                  <Chip className="ml-auto truncate font-mono">{value}</Chip>
+                  <Chip className="ml-auto truncate font-mono" title={value}>
+                    {value}
+                  </Chip>
                 </li>
               ))}
             </ul>

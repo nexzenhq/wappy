@@ -1,4 +1,4 @@
-// Shapes shared by the background worker and the popup.
+// Shapes shared by the background worker, the popup and the history page.
 import type { DomainReport } from "./domains";
 import type { DetectedTech } from "./detect/tech-detect";
 import type { SecurityReport } from "./security";
@@ -13,12 +13,16 @@ export type Report = {
   headersRead: boolean;
 };
 
-export type Message = {
-  type: "analyze";
-  tabId: number;
-  /** Skip the cached report, e.g. after an SPA navigation. */
-  fresh?: boolean;
-};
+export type Message =
+  | {
+      type: "analyze";
+      tabId: number;
+      /** Skip the cached report, e.g. after an SPA navigation. */
+      fresh?: boolean;
+    }
+  | { type: "deleteHistory"; url: string }
+  | { type: "clearHistory" }
+  | { type: "setKeepForever"; keepForever: boolean };
 
 export type AnalyzeResult =
   | { ok: true; report: Report }

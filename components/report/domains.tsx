@@ -29,7 +29,10 @@ const DomainRow = ({ group }: { group: DomainGroup }) => {
         </span>
       </div>
       {group.techs.length > 0 && (
-        <p className="truncate text-[11px] text-apricot/80">
+        <p
+          className="truncate text-[11px] text-apricot/80"
+          title={group.techs.join(", ")}
+        >
           {group.techs.join(", ")}
         </p>
       )}

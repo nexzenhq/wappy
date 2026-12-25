@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from "preact/hooks";
+import { ExternalIcon } from "@/components/icons";
 import { Card, Chip, cn, SectionLabel } from "@/components/ui";
 import type { DetectedTech } from "@/lib/detect/tech-detect";
+import { placeCard } from "@/lib/place-card";
 
 type Group = { label: string; techs: DetectedTech[] };
 
-/** The open card: which row it came from and where it sits. */
-type OpenCard = { key: string; tech: DetectedTech; top: number; left: number };
+/** The open card: which row it came from and where that row sits. */
+type OpenCard = {
+  key: string;
+  tech: DetectedTech;
+  rowTop: number;
+  rowBottom: number;
+  left: number;
+};
 
 const CARD_WIDTH = 300;
 const CARD_GAP = 6;
@@ -62,24 +70,6 @@ const confidenceBadge = (tech: DetectedTech) => {
   };
 };
 
-const ExternalIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    width="14"
-    height="14"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M14 4h6v6" />
-    <path d="M20 4 10 14" />
-    <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-  </svg>
-);
-
 const Relation = ({ label, names }: { label: string; names: string[] }) => (
   <p className="text-cream/70">
     <span className="text-cream/45">{label} </span>
@@ -105,7 +95,8 @@ const TechCard = ({
       tabIndex={-1}
       data-tech-card=""
       className="absolute z-20 m-0 flex flex-col gap-2.5 rounded-xl border-0 bg-[#111830] p-3 text-[11.5px] text-cream shadow-xl ring-1 ring-cream/12 outline-none [view-transition-name:tech-card]"
-      style={{ top: card.top, left: card.left, width: CARD_WIDTH }}
+      // `top` is set on mount, once the card's height is known.
+      style={{ left: card.left, width: CARD_WIDTH }}
     >
       <div className="flex items-start gap-2.5">
         <TechIcon
@@ -113,29 +104,30 @@ const TechCard = ({
           className="size-9 p-1 text-sm [view-transition-name:tech-icon]"
         />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p className="truncate text-[13px] font-semibold tracking-tight">
-            {tech.name}
-            {tech.version && (
-              <span className="ml-1.5 font-normal text-cream/55">
-                {tech.version}
-              </span>
-            )}
-          </p>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {tech.categories.length > 0 && (
-              <span className="text-cream/55">
-                {tech.categories.join(" · ")}
-              </span>
-            )}
+          <div className="flex min-w-0 items-center gap-1.5">
+            <p
+              className="min-w-0 truncate text-[13px] font-semibold tracking-tight"
+              title={[tech.name, tech.version].filter(Boolean).join(" ")}
+            >
+              {tech.name}
+              {tech.version && (
+                <span className="ml-1.5 font-normal text-cream/55">
+                  {tech.version}
+                </span>
+              )}
+            </p>
             <span
               className={cn(
-                "rounded-full px-1.5 py-px text-[10px] font-semibold",
+                "shrink-0 rounded-full px-1.5 py-px text-[10px] font-semibold",
                 confidence.className,
               )}
             >
               {confidence.label}
             </span>
           </div>
+          {tech.categories.length > 0 && (
+            <p className="text-cream/55">{tech.categories.join(" · ")}</p>
+          )}
         </div>
         {tech.website && (
           <a
@@ -200,7 +192,9 @@ const TechRow = ({
       )}
     >
       <TechIcon tech={tech} className="size-[18px]" />
-      <span className="truncate font-semibold tracking-tight">{tech.name}</span>
+      <span className="truncate font-semibold tracking-tight" title={tech.name}>
+        {tech.name}
+      </span>
       {tech.version && <Chip className="shrink-0">{tech.version}</Chip>}
       {(tech.confidence < 100 || tech.evidence.length === 0) && (
         <span className="ml-auto shrink-0 pl-1 text-[10.5px] text-cream/45">
@@ -285,14 +279,14 @@ export const StackView = ({ techs }: { techs: DetectedTech[] }) => {
     if (open?.key === key) return close();
     const container = containerRef.current;
     const column = row.closest<HTMLElement>("[data-column]");
+    // Rows sit in cards in columns; measure against the container.
+    const containerTop = container?.getBoundingClientRect().top ?? 0;
+    const rowBox = row.getBoundingClientRect();
     const card: OpenCard = {
       key,
       tech,
-      // Rows sit in cards in columns; measure against the container.
-      top:
-        row.getBoundingClientRect().bottom -
-        (container?.getBoundingClientRect().top ?? 0) +
-        CARD_GAP,
+      rowTop: rowBox.top - containerTop,
+      rowBottom: rowBox.bottom - containerTop,
       left: Math.max(
         0,
         Math.min(
@@ -312,15 +306,26 @@ export const StackView = ({ techs }: { techs: DetectedTech[] }) => {
     });
   };
 
-  /** Grows the list so a card near the bottom can still scroll into view. */
+  /**
+   * Places the card once its height is known (see placeCard). It runs before
+   * the view transition's new snapshot, so the morph lands on the final spot.
+   */
   const handleCardMount = (node: HTMLDialogElement | null) => {
     const container = containerRef.current;
     if (!container) return;
-    if (!node) {
-      container.style.minHeight = "";
-      return;
-    }
-    container.style.minHeight = `${node.offsetTop + node.offsetHeight + 12}px`;
+    container.style.minHeight = "";
+    if (!node || !open) return;
+    const top = placeCard({
+      rowTop: open.rowTop,
+      rowBottom: open.rowBottom,
+      cardHeight: node.offsetHeight,
+      containerHeight: container.offsetHeight,
+      gap: CARD_GAP,
+    });
+    node.style.top = `${top}px`;
+    // Only a card taller than the list grows it.
+    if (top + node.offsetHeight > container.offsetHeight)
+      container.style.minHeight = `${top + node.offsetHeight}px`;
     node.focus({ preventScroll: true });
     node.scrollIntoView({ block: "nearest" });
   };
@@ -361,7 +366,9 @@ export const StackView = ({ techs }: { techs: DetectedTech[] }) => {
         <div key={index} data-column="" className="min-w-0">
           {groups.map(({ label, techs: group }) => (
             <div key={label}>
-              <SectionLabel className="truncate">{label}</SectionLabel>
+              <SectionLabel className="truncate" title={label}>
+                {label}
+              </SectionLabel>
               <Card>
                 <ul className="py-1">
                   {group.map((tech) => {
