@@ -2,6 +2,14 @@
 
 Lightweight, open-source tech stack detector for the browser.
 
+Click the toolbar icon to see:
+
+- **Stack**: every detected technology with version, confidence, why it matched and its implied chain (WordPress -> PHP, MySQL).
+- **Security**: an A+ to F grade for the page's security headers, plus headers that reveal server software.
+- **Domains**: the first and third parties the page loads from, with the techs served by each.
+
+Wappy only runs when you click it (`activeTab`), asks for no host permissions and bundles every icon, so no CDN learns which sites you inspect.
+
 ## Develop
 
 ```sh
@@ -9,6 +17,7 @@ bun install
 bun run dev      # WXT dev build with a throwaway Chrome profile
 bun run verify   # types, lint, format, tests
 bun run build && bun run size
+bun run tech-data   # rebuild public/tech from the pinned dataset commit
 ```
 
 ## License

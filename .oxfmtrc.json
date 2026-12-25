@@ -5,5 +5,5 @@
     "stylesheet": "./components/ui/theme.css",
     "functions": ["clsx", "cn"]
   },
-  "ignorePatterns": ["bun.lock"]
+  "ignorePatterns": ["bun.lock", "public/tech/**"]
 }

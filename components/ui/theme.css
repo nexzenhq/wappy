@@ -3,19 +3,83 @@
 @source "..";
 
 @theme {
+  --color-ink: #221b12;
+  --color-cream: #fff7ec;
+  --color-apricot: #ffc271;
+  --color-gold: #ffb900;
+  --color-primary: #ff9d52;
+  --color-night: #0a0a0a;
+  --color-good: #7ed99b;
+  --color-warn: #ffc271;
+  --color-bad: #ff7a6b;
   --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @layer base {
   body {
-    @apply font-sans antialiased;
+    @apply bg-night font-sans text-cream antialiased;
+    color-scheme: dark;
   }
-  button,
-  [role="switch"] {
+  /* Mitty's popup gradient, dimmed. */
+  .surface {
+    background-image:
+      radial-gradient(
+        ellipse 74% 90% at 50% -40%,
+        rgb(255 185 0 / 18%),
+        transparent 85%
+      ),
+      linear-gradient(
+        180deg,
+        #7f3b16 0%,
+        #52260f 18%,
+        #3a1c0e 30%,
+        #27150c 42%,
+        var(--color-night) 64%
+      );
+    background-repeat: no-repeat;
+    background-color: var(--color-night);
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+  button {
     cursor: pointer;
   }
 }
 /* Chrome sets a separate default font size on extension pages. */
 body {
-  @apply text-sm;
+  @apply text-[12px];
+}
+
+@utility display-title {
+  background-image: linear-gradient(106.82deg, #fbeede 12.24%, #e9c1a1 43.79%);
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 3.82px rgb(255 247 236 / 19%);
+  line-height: 1.2;
+  font-weight: 700;
+}
+@utility glow {
+  background-image:
+    radial-gradient(ellipse at 55% 100%, var(--color-gold), transparent 75%),
+    linear-gradient(120deg, var(--color-apricot), var(--color-primary));
+  box-shadow:
+    inset 0 1px 3px #fff7ec99,
+    0 2px 16px #ff9d5226;
+}
+
+/* Row -> card morph (see stack.tsx). One-shot, so it never keeps repainting. */
+::view-transition-group(tech-card),
+::view-transition-group(tech-icon) {
+  animation-duration: 0.28s;
+  animation-timing-function: cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+::view-transition-old(tech-card),
+::view-transition-new(tech-card) {
+  height: 100%;
+  overflow: clip;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
 }

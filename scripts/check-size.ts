@@ -8,7 +8,7 @@ const KIB = 1024;
 // Hard ceilings (KiB) for built JS entrypoints to catch accidental bloat.
 const BUDGETS = [
   { label: "background.js", pattern: "background.js", maxKiB: 20 },
-  { label: "popup chunk", pattern: "chunks/popup-*.js", maxKiB: 40 },
+  { label: "popup chunk", pattern: "chunks/popup-*.js", maxKiB: 60 },
 ] as const;
 
 let failed = false;

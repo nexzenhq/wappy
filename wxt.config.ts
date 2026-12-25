@@ -10,6 +10,17 @@ export default defineConfig({
         "react-dom": "preact/compat",
         react: "preact/compat",
       },
+      dedupe: ["preact"],
+    },
+    // Pre-bundle every Preact entry together; otherwise dev serves Base UI a
+    // second copy of preact/hooks and its hooks crash (`reading '__H'`).
+    optimizeDeps: {
+      include: [
+        "preact",
+        "preact/hooks",
+        "preact/compat",
+        "preact/jsx-runtime",
+      ],
     },
   }),
   manifest: {
