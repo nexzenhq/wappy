@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import { Card, cn, IconButton } from "@/components/ui";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { reportToJson } from "@/lib/export";
 import type { Report } from "@/lib/messages";
 import { DomainsView } from "./domains";
 import { gradeTone, SecurityView } from "./security";
@@ -88,6 +89,66 @@ const StackSkeleton = () => (
     ))}
   </div>
 );
+
+const CopyIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="15"
+    height="15"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="9" y="9" width="12" height="12" rx="2" />
+    <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="15"
+    height="15"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 12.5 10 17 19 7" />
+  </svg>
+);
+
+/** Copies the whole report as JSON; the icon shows a check briefly after. */
+const CopyButton = ({ report }: { report: Report | null }) => {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = async () => {
+    if (!report) return;
+    await navigator.clipboard.writeText(reportToJson(report));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+  return (
+    <IconButton
+      aria-label={copied ? "Copied" : "Copy report as JSON"}
+      title={copied ? "Copied" : "Copy report as JSON"}
+      disabled={!report}
+      onClick={() => void handleCopy()}
+    >
+      {copied ? (
+        <span className="text-good">
+          <CheckIcon />
+        </span>
+      ) : (
+        <CopyIcon />
+      )}
+    </IconButton>
+  );
+};
 
 const Tabs = ({
   report,
@@ -178,18 +239,20 @@ export const Popup = ({
             {hostname(url)}
           </span>
         )}
-        <IconButton
-          className="ml-auto"
-          aria-label="Scan again"
-          title="Scan again"
-          disabled={state.status === "loading"}
-          onClick={onRescan}
-        >
-          <RefreshIcon />
-        </IconButton>
+        <div className="ml-auto flex">
+          <CopyButton report={report} />
+          <IconButton
+            aria-label="Scan again"
+            title="Scan again"
+            disabled={state.status === "loading"}
+            onClick={onRescan}
+          >
+            <RefreshIcon />
+          </IconButton>
+        </div>
       </header>
       {state.status !== "error" && (
-        <div className="px-3">
+        <div className="px-3 pb-2">
           <Tabs report={report} view={view} onChange={setView} />
         </div>
       )}
