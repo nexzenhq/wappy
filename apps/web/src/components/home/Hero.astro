@@ -72,10 +72,10 @@ import brands from "~/lib/data/brands.json";
   <div class="hero-strip pointer-events-none sticky bottom-0 z-20">
     <ul
       aria-label="Works in"
-      class="absolute inset-x-0 bottom-5 mx-auto grid max-w-3xl grid-cols-5 gap-x-1 px-2 md:bottom-6 md:flex md:items-center md:justify-between md:px-6"
+      class="absolute inset-x-0 bottom-5 mx-auto grid max-w-5xl grid-cols-4 gap-x-3 px-5 md:bottom-6 md:flex md:items-center md:justify-between"
     >
       {brands.map((brand) => (
-        <li class="flex items-center justify-center gap-1 text-[11px] font-medium tracking-tight whitespace-nowrap text-white/90 sm:gap-1.5 sm:text-xs md:text-[15px]">
+        <li class="flex items-center justify-center gap-1.5 text-xs font-medium tracking-tight whitespace-nowrap text-white/90 max-md:nth-[n+5]:hidden md:text-[15px]">
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
