@@ -83,10 +83,20 @@ const columns =
           </tr>
         </thead>
         <tbody>
-          {pageLoads.map(({ page, wappy, wappalyzer }) => (
+          {pageLoads.map(({ page, icon, wappy, wappalyzer }) => (
             <tr class="border-t border-white/8">
               <th scope="row" class="py-3 text-left font-normal">
-                {page}
+                <span class="flex items-center gap-2">
+                  <img
+                    src={icon.src}
+                    alt=""
+                    width="16"
+                    height="16"
+                    loading="lazy"
+                    class="size-4 shrink-0 rounded-[3px]"
+                  />
+                  {page}
+                </span>
               </th>
               <td class="text-brand">{wappy} ms</td>
               <td>
@@ -146,7 +156,7 @@ const columns =
           <span class="text-[#d6c6ff]">Wappalyzer</span>
           <span>Both</span>
         </div>
-        {scans.map(({ site, wappy, wappalyzer, both, note }) => (
+        {scans.map(({ site, icon, wappy, wappalyzer, both, note }) => (
           <details class="group border-t border-white/10">
             <summary
               class:list={[
@@ -154,7 +164,17 @@ const columns =
                 "cursor-pointer list-none rounded-sm py-4 text-xs tabular-nums hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-brand sm:text-sm [&::-webkit-details-marker]:hidden",
               ]}
             >
-              <span class="text-left">{site}</span>
+              <span class="flex items-center gap-2 text-left">
+                <img
+                  src={icon.src}
+                  alt=""
+                  width="16"
+                  height="16"
+                  loading="lazy"
+                  class="size-4 shrink-0 rounded-[3px]"
+                />
+                {site}
+              </span>
               <span class="text-brand">
                 <span class="sr-only">Wappy </span>
                 {both + wappy.length}

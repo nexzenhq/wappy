@@ -1,10 +1,20 @@
+import bbc from "~/assets/compare/favicons/bbc.webp";
+import github from "~/assets/compare/favicons/github.webp";
+import hackernews from "~/assets/compare/favicons/hackernews.webp";
+import linear from "~/assets/compare/favicons/linear.webp";
+import mdn from "~/assets/compare/favicons/mdn.webp";
+import nextjs from "~/assets/compare/favicons/nextjs.webp";
+import shopify from "~/assets/compare/favicons/shopify.webp";
+import stripe from "~/assets/compare/favicons/stripe.webp";
+import wikipedia from "~/assets/compare/favicons/wikipedia.webp";
+
 // One DevTools session with both extensions enabled. Keep page CPU and worker CPU separate.
 export const pageLoads = [
-  { page: "Wikipedia", wappy: 0, wappalyzer: 178.7 },
-  { page: "GitHub Trending", wappy: 0, wappalyzer: 125.2 },
-  { page: "BBC News", wappy: 0, wappalyzer: 100.1 },
-  { page: "MDN", wappy: 0, wappalyzer: 72.3 },
-  { page: "Hacker News", wappy: 0, wappalyzer: 197.1 },
+  { page: "Wikipedia", icon: wikipedia, wappy: 0, wappalyzer: 178.7 },
+  { page: "GitHub Trending", icon: github, wappy: 0, wappalyzer: 125.2 },
+  { page: "BBC News", icon: bbc, wappy: 0, wappalyzer: 100.1 },
+  { page: "MDN", icon: mdn, wappy: 0, wappalyzer: 72.3 },
+  { page: "Hacker News", icon: hackernews, wappy: 0, wappalyzer: 197.1 },
 ];
 
 export const wappalyzerHeapMB = 46.2;
@@ -13,6 +23,7 @@ export const wappalyzerHeapMB = 46.2;
 export const scans = [
   {
     site: "nextjs.org",
+    icon: nextjs,
     workerMs: 212.8,
     heapMB: 16.2,
     both: 9,
@@ -30,6 +41,7 @@ export const scans = [
   },
   {
     site: "linear.app",
+    icon: linear,
     workerMs: 108.8,
     heapMB: 19.1,
     both: 14,
@@ -53,6 +65,7 @@ export const scans = [
   },
   {
     site: "stripe.com",
+    icon: stripe,
     workerMs: 97.7,
     heapMB: 20.5,
     both: 6,
@@ -61,6 +74,7 @@ export const scans = [
   },
   {
     site: "shopify.com",
+    icon: shopify,
     workerMs: 129.9,
     heapMB: 22.4,
     both: 6,
