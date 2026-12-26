@@ -151,9 +151,8 @@ const memory = [
     >
       <h3 class="text-3xl tracking-tight">Same pages, side by side</h3>
       <p class="mt-3 text-sm leading-relaxed text-white/75">
-        Technologies each extension reports. Wappalyzer counts what its popup
-        shows (50%+ confidence). Wappy’s scores show how confident each match
-        is, and “implied” means another match brought it in.
+        Technologies each extension detects with at least 50% confidence. Wappy
+        marks a match “implied” when another match brought it in.
       </p>
       {/* Below lg each row stacks: the site, its three counts, then the two lists. */}
       <table class="mt-6 w-full text-left text-sm max-lg:block">
@@ -205,12 +204,13 @@ const memory = [
                 </td>
               ))}
               {[
-                { label: "Only Wappy", techs: wappy },
+                { label: "Only Wappy", techs: wappy, color: "text-brand" },
                 {
                   label: "Only Wappalyzer",
-                  techs: wappalyzer.map((name) => ({ name, score: undefined })),
+                  techs: wappalyzer,
+                  color: "text-[#d6c6ff]",
                 },
-              ].map(({ label, techs }) => (
+              ].map(({ label, techs, color }) => (
                 <td
                   class:list={[
                     "max-lg:col-span-3 lg:w-[34%] lg:py-4 lg:pr-6 lg:last:pr-0",
@@ -244,20 +244,18 @@ const memory = [
                             )}
                           </span>
                           {name}
-                          {score && (
-                            <span
-                              class:list={[
-                                "text-[11px] tabular-nums",
-                                typeof score === "number"
-                                  ? score >= 75
-                                    ? "text-brand"
-                                    : "text-amber-300"
-                                  : "text-white/55",
-                              ]}
-                            >
-                              {typeof score === "number" ? `${score}%` : score}
-                            </span>
-                          )}
+                          <span
+                            class:list={[
+                              "text-[11px] tabular-nums",
+                              typeof score === "number"
+                                ? score >= 75
+                                  ? color
+                                  : "text-amber-300"
+                                : "text-white/55",
+                            ]}
+                          >
+                            {typeof score === "number" ? `${score}%` : score}
+                          </span>
                         </li>
                       );
                     })}

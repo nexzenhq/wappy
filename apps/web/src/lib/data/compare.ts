@@ -21,7 +21,8 @@ export const pageLoads = [
 export const wappalyzerHeapMB = { start: 20.8, end: 46.2 };
 
 // The two lists contain differences only. Add the overlap to get each extension's total.
-// A Wappy score is its confidence in percent, or "implied" when another match brought the tech in, as in the popup.
+// A score is the confidence in percent. Wappy says "implied" when another match brought the tech in, as in its popup.
+// Both tools found Cart Functionality on stripe.com and shopify.com. Wappalyzer's popup hides it, but it counts here.
 export const scans = [
   {
     site: "nextjs.org",
@@ -38,7 +39,11 @@ export const scans = [
       { name: "Vercel", score: 100 },
       { name: "Webpack", score: "implied" },
     ],
-    wappalyzer: ["Leafly", "Preact", "React Aria"],
+    wappalyzer: [
+      { name: "Leafly", score: 100 },
+      { name: "Preact", score: 100 },
+      { name: "React Aria", score: 100 },
+    ],
   },
   {
     site: "linear.app",
@@ -61,32 +66,36 @@ export const scans = [
       { name: "Webpack", score: "implied" },
       { name: "Zendesk", score: 100 },
     ],
-    wappalyzer: ["Base UI", "LinkedIn Insight Tag", "Vinext"],
+    wappalyzer: [
+      { name: "Base UI", score: 100 },
+      { name: "LinkedIn Insight Tag", score: 100 },
+      { name: "Vinext", score: 100 },
+    ],
   },
   {
     site: "stripe.com",
     icon: stripe,
     workerMs: 97.7,
     heapMB: 20.5,
-    both: 6,
+    both: 7,
     wappy: [
       { name: "Amazon S3", score: 100 },
       { name: "Amazon Web Services", score: "implied" },
-      { name: "Cart Functionality", score: 100 },
       { name: "HSTS", score: 100 },
     ],
-    wappalyzer: ["TanStack", "TanStack Router", "web-vitals"],
+    wappalyzer: [
+      { name: "TanStack", score: 100 },
+      { name: "TanStack Router", score: 100 },
+      { name: "web-vitals", score: 100 },
+    ],
   },
   {
     site: "shopify.com",
     icon: shopify,
     workerMs: 129.9,
     heapMB: 22.4,
-    both: 6,
-    wappy: [
-      { name: "Cart Functionality", score: 100 },
-      { name: "HSTS", score: 100 },
-    ],
+    both: 7,
+    wappy: [{ name: "HSTS", score: 100 }],
     wappalyzer: [],
   },
 ];
