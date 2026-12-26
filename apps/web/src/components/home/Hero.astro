@@ -5,112 +5,87 @@ import brands from "~/lib/data/brands.json";
 ---
 
 <section class="hero relative flex flex-col overflow-clip">
-	<div class="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div
+    class="hero-glow pointer-events-none absolute inset-0 -z-10"
+    aria-hidden="true"
+  ></div>
 
-	<div class="hero-copy mx-auto flex flex-col items-center px-4 text-center" data-reveal-group>
-		<h1 data-reveal class="leading-[1.02] tracking-[-0.025em] text-balance">
-			See the stack. <span class="whitespace-nowrap">Know why.</span>
-		</h1>
-		<p
-			data-reveal
-			class="mt-5 max-w-[39rem] text-[15px] leading-relaxed text-balance text-white/85 md:text-base"
-		>
-			Wappy shows what a website is built with, how its security headers grade, and who it loads
-			from. Every detection comes with the reason. It only runs when you click.
-		</p>
-		<div data-reveal class="mt-7 flex flex-wrap justify-center gap-2.5">
-			<a
-				href={INSTALL_URL}
-				target="_blank"
-				rel="noreferrer"
-				class="flex h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-medium text-black shadow-[0_8px_30px_-6px] shadow-black/40 transition-transform hover:scale-[1.03] active:scale-100 sm:px-5"
-			>
-				<svg viewBox="0 0 24 24" aria-hidden="true" class="size-3.5 fill-current">
-					<path d={brands[0].path} />
-				</svg>
-				Get Wappy for Chrome
-			</a>
-			<a
-				href={REPO}
-				target="_blank"
-				rel="noreferrer"
-				class="flex h-11 items-center gap-2 rounded-full border border-white/20 bg-black/15 px-4 text-sm font-medium shadow-[inset_0_1px_0_0] shadow-white/15 backdrop-blur-md transition-colors hover:bg-black/25 sm:px-5"
-			>
-				<Icon name="github" className="size-4" />
-				Star on GitHub
-				<Icon name="star" className="size-4 text-[#e3b341]" />
-			</a>
-		</div>
-	</div>
+  <div
+    class="hero-copy mx-auto flex flex-col items-center px-4 text-center"
+    data-reveal-group
+  >
+    <h1 data-reveal class="leading-[1.02] tracking-[-0.025em] text-balance">
+      See the stack. <span class="whitespace-nowrap">Know why.</span>
+    </h1>
+    <p
+      data-reveal
+      class="mt-5 max-w-[39rem] text-[15px] leading-relaxed text-balance text-white/85 md:text-base"
+    >
+      Click Wappy to see what powers a site, check its security headers and
+      trace third-party requests. Pick a technology below to see why it matched.
+    </p>
+    <div data-reveal class="mt-7 flex flex-wrap justify-center gap-2.5">
+      <a
+        href={INSTALL_URL}
+        target="_blank"
+        rel="noreferrer"
+        class="flex h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-medium text-black shadow-[0_8px_30px_-6px] shadow-black/40 transition-transform hover:scale-[1.03] active:scale-100 sm:px-5"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          class="size-3.5 fill-current"
+        >
+          <path d={brands[0].path} />
+        </svg>
+        Get Wappy for Chrome
+      </a>
+      <a
+        href={REPO}
+        target="_blank"
+        rel="noreferrer"
+        class="flex h-11 items-center gap-2 rounded-full border border-white/20 bg-black/15 px-4 text-sm font-medium shadow-[inset_0_1px_0_0] shadow-white/15 backdrop-blur-md transition-colors hover:bg-black/25 sm:px-5"
+      >
+        <Icon name="github" className="size-4" />
+        Star on GitHub
+        <Icon name="star" className="size-4 text-[#e3b341]" />
+      </a>
+    </div>
+  </div>
 
-	<div class="relative mt-10 px-2 md:px-4">
-		<div
-			data-reveal
-			class="hero-frame relative mx-auto max-w-[540px] rounded-[24px] border border-white/25 bg-white/10 p-2 backdrop-blur-xl"
-		>
-			<div class="demo-window relative overflow-clip rounded-[16px]">
-				<iframe
-					src="/demo"
-					title="Interactive Wappy popup with a sample report"
-					loading="eager"
-					class="absolute top-0 left-0 origin-top-left border-0"
-				></iframe>
-			</div>
-		</div>
-	</div>
+  <div class="relative mt-10 px-2 md:px-4">
+    <div
+      data-reveal
+      class="hero-frame relative mx-auto max-w-[480px] rounded-[24px] border border-white/25 bg-white/10 p-2 backdrop-blur-xl"
+    >
+      <div class="demo-window relative overflow-clip rounded-[16px]">
+        <iframe
+          src="/demo"
+          title="Interactive Wappy popup with a sample report"
+          loading="eager"
+          class="absolute top-0 left-0 origin-top-left border-0"
+        ></iframe>
+      </div>
+    </div>
+  </div>
 
-	<div class="hero-strip pointer-events-none sticky bottom-0 z-20">
-		<ul
-			aria-label="Works in"
-			class="absolute inset-x-0 bottom-5 mx-auto grid max-w-3xl grid-cols-5 gap-x-3 px-5 md:bottom-6 md:flex md:items-center md:justify-between"
-		>
-			{brands.map((brand) => (
-				<li class="flex items-center justify-center gap-1.5 text-xs font-medium tracking-tight whitespace-nowrap text-white/90 md:text-[15px]">
-					<svg
-						viewBox="0 0 24 24"
-						aria-hidden="true"
-						class="size-3.5 shrink-0 fill-current md:size-[18px]"
-					>
-						<path d={brand.path} />
-					</svg>
-					{brand.name}
-				</li>
-			))}
-		</ul>
-	</div>
+  <div class="hero-strip mt-10 md:mt-14">
+    <ul
+      aria-label="Works in"
+      class="mx-auto grid max-w-3xl grid-cols-5 gap-x-1 px-2 md:flex md:items-center md:justify-between md:px-6"
+    >
+      {brands.map((brand) => (
+        <li class="flex items-center justify-center gap-1 text-[11px] font-medium tracking-tight whitespace-nowrap text-white/75 sm:gap-1.5 sm:text-xs md:text-[15px]">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            class="size-3.5 shrink-0 fill-current md:size-[18px]"
+          >
+            <path d={brand.path} />
+          </svg>
+          {brand.name}
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>
-
-<div
-	class="hero-blur pointer-events-none fixed inset-x-0 bottom-0 z-10"
-	aria-hidden="true"
-	data-hero-blur
->
-	{[2, 5, 12, 24].map((radius, index) => (
-		<div
-			class="absolute inset-0"
-			style={{
-				backdropFilter: `blur(${radius}px)`,
-				maskImage: `linear-gradient(transparent ${index * 16}%, black ${index * 16 + 32}%)`,
-			}}
-		></div>
-	))}
-</div>
-
-<script>
-	// Shrinks the bottom blur once the hero strip scrolls clear of it, and restores it on the way back.
-	const watchBlur = () => {
-		const strip = document.querySelector<HTMLElement>(".hero-strip");
-		const blur = document.querySelector<HTMLElement>("[data-hero-blur]");
-		if (!strip || !blur) return;
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				const rootBottom = entry.rootBounds?.bottom ?? innerHeight;
-				blur.toggleAttribute("data-past-hero", entry.boundingClientRect.bottom <= rootBottom + 1);
-			},
-			{ rootMargin: `0px 0px -${strip.offsetHeight}px 0px`, threshold: [0, 1] },
-		);
-		observer.observe(strip);
-		document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
-	};
-	document.addEventListener("astro:page-load", watchBlur);
-</script>

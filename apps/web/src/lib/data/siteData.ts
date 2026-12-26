@@ -1,4 +1,9 @@
-import type { TSiteData, TtwitterMetaData, TMetadataIcons, TLink } from "~/types";
+import type {
+  TSiteData,
+  TtwitterMetaData,
+  TMetadataIcons,
+  TLink,
+} from "~/types";
 
 // Edit public/site.webmanifest to change the install name, icons and colours.
 export const siteData: TSiteData = {
@@ -7,7 +12,7 @@ export const siteData: TSiteData = {
   publisher: "wappy.nexzen.sh",
   baseUrl: import.meta.env.SITE, // set in astro.config.mjs
   description:
-    "Wappy is a free, open-source browser extension that shows a website's tech stack, security headers and third parties, and why it thinks so. It only runs when you click it.",
+    "Inspect a site’s tech stack, security headers and third-party requests. Wappy is a free, open-source browser extension that explains each match and runs only on click.",
   // regenerate with `bun run generate:og`
   ogImage: {
     src: "/ogImage.webp",

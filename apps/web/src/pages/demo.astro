@@ -10,10 +10,21 @@ import { demoReport } from "~/lib/demo/report";
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.svg" />
     <meta name="robots" content="noindex" />
     <title>Wappy popup demo</title>
   </head>
-  <body class="overflow-hidden">
+  <body>
     <PopupDemo client:load report={demoReport} />
   </body>
 </html>
+<style is:global>
+  main.surface {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  astro-dev-toolbar {
+    display: none;
+  }
+</style>

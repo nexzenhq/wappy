@@ -6,9 +6,9 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { demoReport } from "~/lib/demo/report";
 
 export const getStaticPaths = (() =>
-  demoReport.techs
-    .filter((tech) => tech.icon)
-    .map((tech) => ({ params: { icon: tech.icon } }))) satisfies GetStaticPaths;
+  [...new Set(demoReport.techs.map((tech) => tech.icon).filter(Boolean))].map(
+    (icon) => ({ params: { icon } }),
+  )) satisfies GetStaticPaths;
 
 export const GET: APIRoute = async ({ params }) =>
   new Response(

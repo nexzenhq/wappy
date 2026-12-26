@@ -1,48 +1,58 @@
 ---
 import type { MetadataProps } from "~/types";
-import { removeDuplicates } from "~/lib/helpers";
 interface Props extends MetadataProps {}
-import { siteData, twitterMetaData as twMetaData, icons } from "~/lib/data/siteData";
+import {
+  siteData,
+  twitterMetaData as twMetaData,
+  icons,
+} from "~/lib/data/siteData";
 const {
-	url: providedUrl,
-	title,
-	description,
-	robots = siteData.robotsDefault,
-	keywords,
-	ogTitle,
-	ogImage,
-	author,
-	metadataColor,
-	metadataIcons,
-	titleSuffix = true,
+  url: providedUrl,
+  title,
+  description,
+  robots = siteData.robotsDefault,
+  keywords,
+  ogTitle,
+  ogImage,
+  author,
+  metadataColor,
+  metadataIcons,
+  titleSuffix = true,
 }: Props = Astro.props;
 const url = providedUrl ?? Astro.url;
 const resolvedIcons = metadataIcons ?? icons;
 
-let siteTitle = title ? `${title}${titleSuffix ? ` - ${siteData.name}` : ""}` : siteData.name;
+const siteTitle = title
+  ? `${title}${titleSuffix ? ` - ${siteData.shortName}` : ""}`
+  : siteData.name;
 
 // combines keywords from the page with the site keywords
-let siteKeywords = keywords ? removeDuplicates(keywords, siteData.keywords) : siteData.keywords;
+const siteKeywords = keywords
+  ? [...new Set([...keywords, ...siteData.keywords])]
+  : siteData.keywords;
 
 // Link previews need absolute image URLs.
-const ogImageUrl = new URL(ogImage?.src || siteData.ogImage.src, Astro.site).href;
-const twitterImageUrl = new URL(ogImage?.src || twMetaData.image, Astro.site).href;
+const ogImageUrl = new URL(ogImage?.src || siteData.ogImage.src, Astro.site)
+  .href;
+const twitterImageUrl = new URL(ogImage?.src || twMetaData.image, Astro.site)
+  .href;
 
 // Convert robots object to string for meta tag content
-let robotsString = [robots.index ? "index" : "noindex", robots.follow ? "follow" : "nofollow"].join(
-	", ",
-);
+const robotsString = [
+  robots.index ? "index" : "noindex",
+  robots.follow ? "follow" : "nofollow",
+].join(", ");
 ---
 
 <meta
-	name="theme-color"
-	media="(prefers-color-scheme: light)"
-	content={metadataColor?.light || siteData.metadata_color.light}
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  content={metadataColor?.light || siteData.metadata_color.light}
 />
 <meta
-	name="theme-color"
-	media="(prefers-color-scheme: dark)"
-	content={metadataColor?.dark || siteData.metadata_color.dark}
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  content={metadataColor?.dark || siteData.metadata_color.dark}
 />
 
 <title>{siteTitle}</title>
@@ -65,33 +75,40 @@ let robotsString = [robots.index ? "index" : "noindex", robots.follow ? "follow"
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:image:url" content={ogImageUrl} />
 <meta
-	property="og:image:width"
-	content={ogImage?.width?.toString() || siteData.ogImage.width?.toString()}
+  property="og:image:width"
+  content={ogImage?.width?.toString() || siteData.ogImage.width?.toString()}
 />
 <meta
-	property="og:image:height"
-	content={ogImage?.height?.toString() || siteData.ogImage.height?.toString()}
+  property="og:image:height"
+  content={ogImage?.height?.toString() || siteData.ogImage.height?.toString()}
 />
 <meta property="og:image:alt" content={ogImage?.alt || siteData.ogImage.alt} />
 <meta property="og:type" content="website" />
 
 <!-- tw metadata -->
 <meta name="twitter:card" content={twMetaData.card} />
-<meta name="twitter:site" content={`@${siteData.publisher}`} />
 <meta name="twitter:creator" content={author?.name || twMetaData.creator} />
 <meta name="twitter:title" content={title || twMetaData.title} />
-<meta name="twitter:description" content={description || twMetaData.description} />
+<meta
+  name="twitter:description"
+  content={description || twMetaData.description}
+/>
 <meta name="twitter:image" content={twitterImageUrl} />
-<meta name="twitter:image:alt" content={ogImage?.alt || twMetaData.title} />
+<meta name="twitter:image:alt" content={ogImage?.alt || siteData.ogImage.alt} />
 <meta name="twitter:domain" content={url} />
 
 <!-- icons -->
 <link rel="shortcut icon" href={resolvedIcons.shortcut} />
 {resolvedIcons.icon.map((icon) => (
-	<link rel="icon" href={icon.url} type={icon.type} sizes={icon.sizes} />
+  <link rel="icon" href={icon.url} type={icon.type} sizes={icon.sizes} />
 ))}
 {resolvedIcons.apple.map((icon) => (
-	<link rel="apple-touch-icon" href={icon.url} type={icon.type} sizes={icon.sizes} />
+  <link
+    rel="apple-touch-icon"
+    href={icon.url}
+    type={icon.type}
+    sizes={icon.sizes}
+  />
 ))}
 
 <link rel="sitemap" href="/sitemap-index.xml" />

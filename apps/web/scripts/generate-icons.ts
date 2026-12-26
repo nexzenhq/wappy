@@ -28,86 +28,86 @@ const SVG_VIEWBOX = 128;
 const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
 
 type PngTarget = {
-	file: string;
-	size: number;
-	shape?: keyof typeof SHAPES;
+  file: string;
+  size: number;
+  shape?: keyof typeof SHAPES;
 };
 
 const PNG_TARGETS: PngTarget[] = [
-	{ file: "favicon-16x16.png", size: 16 },
-	{ file: "favicon-32x32.png", size: 32 },
-	{ file: "favicon-48x48.png", size: 48 },
-	{ file: "apple-touch-icon.png", size: 180, shape: "square" },
-	{ file: "android-chrome-192x192.png", size: 192 },
-	{ file: "android-chrome-512x512.png", size: 512 },
-	{ file: "android-chrome-512x512-maskable.png", size: 512, shape: "maskable" },
+  { file: "favicon-16x16.png", size: 16 },
+  { file: "favicon-32x32.png", size: 32 },
+  { file: "favicon-48x48.png", size: 48 },
+  { file: "apple-touch-icon.png", size: 180, shape: "square" },
+  { file: "android-chrome-192x192.png", size: 192 },
+  { file: "android-chrome-512x512.png", size: 512 },
+  { file: "android-chrome-512x512-maskable.png", size: 512, shape: "maskable" },
 ];
 
 const ICO_SIZES = [16, 32, 48] as const;
 
 const u16le = (n: number): Uint8Array => {
-	const b = new Uint8Array(2);
-	b[0] = n & 0xff;
-	b[1] = (n >>> 8) & 0xff;
-	return b;
+  const b = new Uint8Array(2);
+  b[0] = n & 0xff;
+  b[1] = (n >>> 8) & 0xff;
+  return b;
 };
 
 const u32le = (n: number): Uint8Array => {
-	const b = new Uint8Array(4);
-	b[0] = n & 0xff;
-	b[1] = (n >>> 8) & 0xff;
-	b[2] = (n >>> 16) & 0xff;
-	b[3] = (n >>> 24) & 0xff;
-	return b;
+  const b = new Uint8Array(4);
+  b[0] = n & 0xff;
+  b[1] = (n >>> 8) & 0xff;
+  b[2] = (n >>> 16) & 0xff;
+  b[3] = (n >>> 24) & 0xff;
+  return b;
 };
 
 /** PNG-in-ICO container (Vista+). Layers: 16, 32, 48. */
 const encodeIco = (images: { size: number; png: Uint8Array }[]): Uint8Array => {
-	const count = images.length;
-	const headerSize = 6;
-	const entrySize = 16;
-	const offset0 = headerSize + entrySize * count;
+  const count = images.length;
+  const headerSize = 6;
+  const entrySize = 16;
+  const offset0 = headerSize + entrySize * count;
 
-	let cursor = offset0;
-	const offsets: number[] = [];
-	for (const image of images) {
-		offsets.push(cursor);
-		cursor += image.png.length;
-	}
+  let cursor = offset0;
+  const offsets: number[] = [];
+  for (const image of images) {
+    offsets.push(cursor);
+    cursor += image.png.length;
+  }
 
-	const out = new Uint8Array(cursor);
-	out.set(u16le(0), 0);
-	out.set(u16le(1), 2);
-	out.set(u16le(count), 4);
+  const out = new Uint8Array(cursor);
+  out.set(u16le(0), 0);
+  out.set(u16le(1), 2);
+  out.set(u16le(count), 4);
 
-	for (let i = 0; i < count; i++) {
-		const entry = headerSize + i * entrySize;
-		const dim = images[i].size >= 256 ? 0 : images[i].size;
-		out[entry] = dim;
-		out[entry + 1] = dim;
-		out[entry + 2] = 0;
-		out[entry + 3] = 0;
-		out.set(u16le(1), entry + 4);
-		out.set(u16le(32), entry + 6);
-		out.set(u32le(images[i].png.length), entry + 8);
-		out.set(u32le(offsets[i]), entry + 12);
-		out.set(images[i].png, offsets[i]);
-	}
+  for (let i = 0; i < count; i++) {
+    const entry = headerSize + i * entrySize;
+    const dim = images[i].size >= 256 ? 0 : images[i].size;
+    out[entry] = dim;
+    out[entry + 1] = dim;
+    out[entry + 2] = 0;
+    out[entry + 3] = 0;
+    out.set(u16le(1), entry + 4);
+    out.set(u16le(32), entry + 6);
+    out.set(u32le(images[i].png.length), entry + 8);
+    out.set(u32le(offsets[i]), entry + 12);
+    out.set(images[i].png, offsets[i]);
+  }
 
-	return out;
+  return out;
 };
 
 const toUint8 = (data: Buffer | Uint8Array): Uint8Array =>
-	data instanceof Uint8Array ? data : new Uint8Array(data);
+  data instanceof Uint8Array ? data : new Uint8Array(data);
 
 const renderPng = async (svg: string, size: number): Promise<Uint8Array> => {
-	const density = (72 * size) / SVG_VIEWBOX;
-	return toUint8(
-		await sharp(Buffer.from(svg), { density })
-			.resize(size, size, { fit: "contain", background: TRANSPARENT })
-			.png({ compressionLevel: 9 })
-			.toBuffer(),
-	);
+  const density = (72 * size) / SVG_VIEWBOX;
+  return toUint8(
+    await sharp(Buffer.from(svg), { density })
+      .resize(size, size, { fit: "contain", background: TRANSPARENT })
+      .png({ compressionLevel: 9 })
+      .toBuffer(),
+  );
 };
 
 /** Launchers and iOS cut their own shape, so give them square corners instead of see-through ones. */
@@ -121,52 +121,54 @@ const SHAPES = {
 };
 
 const formatBytes = (bytes: number): string => {
-	if (bytes < 1024) return `${bytes} B`;
-	return `${(bytes / 1024).toFixed(1)} KB`;
+  if (bytes < 1024) return `${bytes} B`;
+  return `${(bytes / 1024).toFixed(1)} KB`;
 };
 
 const main = async () => {
-	const source = Bun.file(SOURCE_SVG);
-	if (!(await source.exists())) {
-		throw new Error(`Missing source SVG at ${SOURCE_SVG}`);
-	}
+  const source = Bun.file(SOURCE_SVG);
+  if (!(await source.exists())) {
+    throw new Error(`Missing source SVG at ${SOURCE_SVG}`);
+  }
 
-	const svg = await source.text();
-	await mkdir(FAVICONS_DIR, { recursive: true });
+  const svg = await source.text();
+  await mkdir(FAVICONS_DIR, { recursive: true });
 
-	console.log(`Source: ${SOURCE_SVG}\n`);
+  console.log(`Source: ${SOURCE_SVG}\n`);
 
-	const written: { file: string; bytes: number }[] = [];
+  const written: { file: string; bytes: number }[] = [];
 
-	for (const target of PNG_TARGETS) {
-		const shape = target.shape ?? "rounded";
-		const png = await renderPng(SHAPES[shape](svg), target.size);
-		const dest = join(FAVICONS_DIR, target.file);
-		await Bun.write(dest, png);
-		written.push({ file: target.file, bytes: png.byteLength });
-		console.log(
-			`  ${target.file.padEnd(42)} ${String(target.size).padStart(3)}px  ${shape.padEnd(8)}  ${formatBytes(png.byteLength)}`,
-		);
-	}
+  for (const target of PNG_TARGETS) {
+    const shape = target.shape ?? "rounded";
+    const png = await renderPng(SHAPES[shape](svg), target.size);
+    const dest = join(FAVICONS_DIR, target.file);
+    await Bun.write(dest, png);
+    written.push({ file: target.file, bytes: png.byteLength });
+    console.log(
+      `  ${target.file.padEnd(42)} ${String(target.size).padStart(3)}px  ${shape.padEnd(8)}  ${formatBytes(png.byteLength)}`,
+    );
+  }
 
-	const icoLayers = await Promise.all(
-		ICO_SIZES.map(async (size) => ({
-			size,
-			png: await renderPng(svg, size),
-		})),
-	);
-	const ico = encodeIco(icoLayers);
-	await Bun.write(join(FAVICONS_DIR, "favicon.ico"), ico);
-	written.push({ file: "favicon.ico", bytes: ico.byteLength });
-	console.log(
-		`  ${"favicon.ico".padEnd(42)} ${ICO_SIZES.join("/")}  ico      ${formatBytes(ico.byteLength)}`,
-	);
+  const icoLayers = await Promise.all(
+    ICO_SIZES.map(async (size) => ({
+      size,
+      png: await renderPng(svg, size),
+    })),
+  );
+  const ico = encodeIco(icoLayers);
+  await Bun.write(join(FAVICONS_DIR, "favicon.ico"), ico);
+  written.push({ file: "favicon.ico", bytes: ico.byteLength });
+  console.log(
+    `  ${"favicon.ico".padEnd(42)} ${ICO_SIZES.join("/")}  ico      ${formatBytes(ico.byteLength)}`,
+  );
 
-	const total = written.reduce((sum, file) => sum + file.bytes, 0);
-	console.log(`\nWrote ${written.length} files (${formatBytes(total)}) to public/favicons/`);
+  const total = written.reduce((sum, file) => sum + file.bytes, 0);
+  console.log(
+    `\nWrote ${written.length} files (${formatBytes(total)}) to public/favicons/`,
+  );
 };
 
 main().catch((err) => {
-	console.error(err);
-	process.exit(1);
+  console.error(err);
+  process.exit(1);
 });

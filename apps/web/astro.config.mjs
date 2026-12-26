@@ -20,7 +20,14 @@ export default defineConfig({
     plugins: [tailwindcss()],
     // Base UI must resolve React through Preact compat during prerendering too.
     ssr: { noExternal: [/^@base-ui\//] },
-    optimizeDeps: { include: ["preact", "preact/hooks", "preact/compat", "preact/jsx-runtime"] },
+    optimizeDeps: {
+      include: [
+        "preact",
+        "preact/hooks",
+        "preact/compat",
+        "preact/jsx-runtime",
+      ],
+    },
     resolve: {
       dedupe: ["preact"],
       alias: {

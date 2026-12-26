@@ -4,11 +4,7 @@ import type { Report } from "@/lib/messages";
 
 const RESCAN_MS = 600;
 
-/**
- * The extension's real popup on a sample report, hydrated in /demo. "Scan
- * again" replays the loading state; "History" is swallowed, since it opens an
- * extension page that does not exist here.
- */
+// Replay the sample report and point the extension-only History action at the site preview.
 export const PopupDemo = ({ report }: { report: Report }) => {
   const [state, setState] = useState<PopupState>({ status: "ready", report });
 
@@ -21,6 +17,7 @@ export const PopupDemo = ({ report }: { report: Report }) => {
     if (!(event.target instanceof Element)) return;
     if (!event.target.closest('[aria-label="Open history"]')) return;
     event.stopPropagation();
+    window.parent.location.href = "/#history";
   };
 
   return (
