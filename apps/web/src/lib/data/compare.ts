@@ -21,6 +21,7 @@ export const pageLoads = [
 export const wappalyzerHeapMB = { start: 20.8, end: 46.2 };
 
 // The two lists contain differences only. Add the overlap to get each extension's total.
+// A Wappy score is its confidence in percent, or "implied" when another match brought the tech in, as in the popup.
 export const scans = [
   {
     site: "nextjs.org",
@@ -29,13 +30,13 @@ export const scans = [
     heapMB: 16.2,
     both: 9,
     wappy: [
-      "HSTS",
-      "Next.js App Router",
-      "RxJS",
-      "Tailwind CSS",
-      "Turbopack",
-      "Vercel",
-      "Webpack",
+      { name: "HSTS", score: 100 },
+      { name: "Next.js App Router", score: 100 },
+      { name: "RxJS", score: 100 },
+      { name: "Tailwind CSS", score: 100 },
+      { name: "Turbopack", score: 100 },
+      { name: "Vercel", score: 100 },
+      { name: "Webpack", score: "implied" },
     ],
     wappalyzer: ["Leafly", "Preact", "React Aria"],
   },
@@ -46,19 +47,19 @@ export const scans = [
     heapMB: 19.1,
     both: 14,
     wappy: [
-      "Chart.js",
-      "GitLab",
-      "HSTS",
-      "Intercom",
-      "Next.js",
-      "Next.js App Router",
-      "React",
-      "Ruby",
-      "Ruby on Rails",
-      "Sanity.io",
-      "Vue.js",
-      "Webpack",
-      "Zendesk",
+      { name: "Chart.js", score: 50 },
+      { name: "GitLab", score: 100 },
+      { name: "HSTS", score: 100 },
+      { name: "Intercom", score: 100 },
+      { name: "Next.js", score: 100 },
+      { name: "Next.js App Router", score: 100 },
+      { name: "React", score: "implied" },
+      { name: "Ruby", score: "implied" },
+      { name: "Ruby on Rails", score: "implied" },
+      { name: "Sanity.io", score: 100 },
+      { name: "Vue.js", score: "implied" },
+      { name: "Webpack", score: "implied" },
+      { name: "Zendesk", score: 100 },
     ],
     wappalyzer: ["Base UI", "LinkedIn Insight Tag", "Vinext"],
   },
@@ -68,7 +69,12 @@ export const scans = [
     workerMs: 97.7,
     heapMB: 20.5,
     both: 6,
-    wappy: ["Amazon S3", "Amazon Web Services", "Cart Functionality", "HSTS"],
+    wappy: [
+      { name: "Amazon S3", score: 100 },
+      { name: "Amazon Web Services", score: "implied" },
+      { name: "Cart Functionality", score: 100 },
+      { name: "HSTS", score: 100 },
+    ],
     wappalyzer: ["TanStack", "TanStack Router", "web-vitals"],
   },
   {
@@ -77,7 +83,10 @@ export const scans = [
     workerMs: 129.9,
     heapMB: 22.4,
     both: 6,
-    wappy: ["Cart Functionality", "HSTS"],
+    wappy: [
+      { name: "Cart Functionality", score: 100 },
+      { name: "HSTS", score: 100 },
+    ],
     wappalyzer: [],
   },
 ];

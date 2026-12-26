@@ -23,5 +23,8 @@ export const techIconUrl = (name: string) => {
 
 /** Icon files the comparison needs, for the /tech/icons/ route to emit. */
 export const compareIcons = scans
-  .flatMap(({ wappy, wappalyzer }) => [...wappy, ...wappalyzer])
+  .flatMap(({ wappy, wappalyzer }) => [
+    ...wappy.map(({ name }) => name),
+    ...wappalyzer,
+  ])
   .flatMap((name) => iconFile(name) ?? []);
