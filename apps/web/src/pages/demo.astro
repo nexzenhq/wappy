@@ -1,0 +1,19 @@
+---
+// The popup demo the hero frames in an iframe, so the extension's styles stay
+// out of the site's.
+import "@/components/ui/theme.css";
+import { PopupDemo } from "~/components/home/PopupDemo";
+import { demoReport } from "~/lib/demo/report";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Wappy popup demo</title>
+  </head>
+  <body class="overflow-hidden">
+    <PopupDemo client:load report={demoReport} />
+  </body>
+</html>
