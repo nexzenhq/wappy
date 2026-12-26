@@ -9,3 +9,9 @@ stats.html
 *.pem
 .vscode
 .ref
+# Astro (apps/web)
+dist
+.astro
+# agent screenshots (bun run shot)
+.shots/
+.vercel

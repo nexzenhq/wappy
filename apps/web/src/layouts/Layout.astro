@@ -1,0 +1,109 @@
+---
+import "lenis/dist/lenis.css";
+import "~/styles/global.css";
+import "~/styles/custom.css";
+import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
+import type { MetadataProps } from "~/types";
+import Metadata from "~/components/utils/Metadata.astro";
+import Nav from "~/components/Nav.astro";
+import Footer from "~/components/Footer.astro";
+
+type Props = MetadataProps;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <Font cssVariable="--font-sora" preload />
+    <Font cssVariable="--font-bricolage" preload />
+    <Metadata {...Astro.props} />
+    <ClientRouter />
+    <!-- Hides reveal targets only when scripts run, so the page still shows without JS. -->
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<script>
+  import Lenis from "lenis";
+
+  // Smooth wheel and same-page link scrolling. Touch and reduced motion stay native.
+  // Recreated per page because navigation resets the <html> classes Lenis adds.
+  let lenis: Lenis | undefined;
+  document.addEventListener("astro:page-load", () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    lenis = new Lenis({ autoRaf: true });
+  });
+  document.addEventListener("astro:before-swap", () => lenis?.destroy());
+
+  // Runs in the capture phase, because Lenis must measure the target before Astro's router jumps
+  // to it. Its own `anchors` option measures after the jump and scrolls back to the start.
+  const handleAnchorClick = (event: MouseEvent) => {
+    if (
+      event.button ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const link =
+      event.target instanceof Element ? event.target.closest("a") : null;
+    if (
+      !link?.hash ||
+      link.target ||
+      link.origin + link.pathname !== location.origin + location.pathname
+    )
+      return;
+    lenis?.scrollTo(link.hash);
+  };
+  document.addEventListener("click", handleAnchorClick, { capture: true });
+</script>
+
+<script>
+  import { animate, inView, stagger } from "motion";
+
+  // Fades sections up as they scroll in. `data-reveal-group` staggers its `data-reveal` children.
+  const reveal = () => {
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      targets.forEach((target) => (target.style.opacity = "1"));
+      return;
+    }
+    inView(
+      "[data-reveal]:not([data-reveal-group] [data-reveal])",
+      (element) => {
+        animate(
+          element,
+          { opacity: [0, 1], y: [16, 0], filter: ["blur(6px)", "blur(0px)"] },
+          { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+        );
+      },
+      // Any overlap: a page taller than the screen can never show a fixed share of itself.
+      { amount: "some" },
+    );
+    inView(
+      "[data-reveal-group]",
+      (group) => {
+        animate(
+          group.querySelectorAll("[data-reveal]"),
+          { opacity: [0, 1], y: [16, 0], filter: ["blur(6px)", "blur(0px)"] },
+          { duration: 0.7, delay: stagger(0.08), ease: [0.22, 1, 0.36, 1] },
+        );
+      },
+      { amount: "some" },
+    );
+  };
+  document.addEventListener("astro:page-load", reveal);
+</script>

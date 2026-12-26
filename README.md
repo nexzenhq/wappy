@@ -12,12 +12,17 @@ Wappy only runs when you click it (`activeTab`), asks for no host permissions an
 
 ## Develop
 
+A Bun workspaces monorepo: `apps/extension` is the extension (WXT + Preact), `apps/web` is the website (Astro). Run everything from the root.
+
 ```sh
 bun install
-bun run dev      # WXT dev build with a throwaway Chrome profile
-bun run verify   # types, lint, format, tests
+bun run dev        # extension: WXT dev build with a throwaway Chrome profile
+bun run dev:web    # website on localhost:4321
+bun run dev:firefox  # extension in a throwaway Firefox profile (Firefox 140+)
+bun run verify     # types, lint, format, tests for every app
 bun run build && bun run size
-bun run tech-data   # rebuild public/tech from the pinned dataset commit
+bun run build:firefox  # Firefox build in apps/extension/.output/firefox-mv3
+bun run tech-data  # rebuild apps/extension/public/tech from the pinned dataset commit
 ```
 
 ## License

@@ -1,0 +1,43 @@
+---
+/** One resource in the comparison: a headline number per extension, a caption and the readings behind it. */
+interface Props {
+  title: string;
+  unit: string;
+  wappy: number;
+  wappalyzer: number;
+}
+const { title, unit, wappy, wappalyzer } = Astro.props;
+---
+
+<article
+  data-reveal
+  class="surface relative isolate flex flex-col overflow-hidden rounded-4xl border border-white/10 p-6 md:p-10"
+>
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_0%_0%,#4363eb30,transparent_58%)]"
+  ></div>
+  <h3 class="text-3xl tracking-tight">{title}</h3>
+  <dl class="my-6 flex gap-8">
+    {[
+      { name: "Wappy", value: wappy, color: "text-brand" },
+      { name: "Wappalyzer", value: wappalyzer, color: "text-[#d6c6ff]" },
+    ].map(({ name, value, color }) => (
+      <div>
+        <dt class="text-sm text-white/80">{name}</dt>
+        <dd
+          class:list={["mt-1 text-5xl font-semibold tracking-[-0.06em]", color]}
+        >
+          {Math.round(value)}
+          <span class="ml-1 text-2xl tracking-tight">{unit}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p class="mb-7 text-sm leading-relaxed text-white/75">
+    <slot name="caption" />
+  </p>
+  <div class="mt-auto">
+    <slot />
+  </div>
+</article>

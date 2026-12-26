@@ -1,0 +1,304 @@
+---
+import UsageBar from "~/components/home/UsageBar.astro";
+import UsageCard from "~/components/home/UsageCard.astro";
+import Img from "~/components/utils/Img.astro";
+import history from "~/assets/compare/history.webp";
+import { pageLoads, scans, wappalyzerHeapMB } from "~/lib/data/compare";
+import { techIconUrl } from "~/lib/data/techIcons";
+
+const range = (values: number[]) =>
+  `${Math.round(Math.min(...values))} to ${Math.round(Math.max(...values))}`;
+const pageCpu = pageLoads.map(({ wappalyzer }) => wappalyzer);
+const average = Math.round(
+  pageCpu.reduce((sum, ms) => sum + ms, 0) / pageCpu.length,
+);
+const scanHeap = scans.map(({ heapMB }) => heapMB);
+const memory = [
+  {
+    name: "Wappy, while scanning",
+    tool: "wappy",
+    color: "text-brand",
+    readings: [
+      { label: "Smallest scan", value: Math.min(...scanHeap) },
+      { label: "Largest scan", value: Math.max(...scanHeap) },
+    ],
+  },
+  {
+    name: "Wappalyzer, while browsing",
+    tool: "wappalyzer",
+    color: "text-[#d6c6ff]",
+    readings: [
+      { label: "At the start", value: wappalyzerHeapMB.start },
+      { label: "After 5 pages", value: wappalyzerHeapMB.end },
+    ],
+  },
+] as const;
+---
+
+<section
+  id="compare"
+  aria-labelledby="compare-title"
+  class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 pb-20 md:pt-28"
+>
+  <h2
+    id="compare-title"
+    data-reveal
+    class="mb-10 text-center text-[clamp(1.75rem,7.8vw,4rem)] leading-tight tracking-[-0.045em]"
+  >
+    Wappy <span class="text-white/45">vs</span> Wappalyzer
+  </h2>
+
+  <div class="grid gap-5">
+    <div class="grid gap-5 lg:grid-cols-2">
+      <UsageCard title="CPU" unit="ms" wappy={0} wappalyzer={average}>
+        <Fragment slot="caption">
+          Average per page load. Wappalyzer runs on every page you open. Wappy
+          waits for your click, then uses{" "}
+          {range(scans.map((scan) => scan.workerMs))} ms per scan.
+        </Fragment>
+        <table class="w-full text-right text-xs tabular-nums sm:text-sm">
+          <caption class="sr-only">
+            CPU time per page load in milliseconds
+          </caption>
+          <thead class="text-xs text-muted-foreground">
+            <tr>
+              <th scope="col" class="pb-2 text-left font-normal">
+                Page load
+              </th>
+              <th scope="col" class="pb-2 font-normal text-brand">
+                Wappy
+              </th>
+              <th scope="col" class="w-[45%] pb-2 font-normal text-[#d6c6ff]">
+                Wappalyzer
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {pageLoads.map(({ page, icon, wappy, wappalyzer }) => (
+              <tr class="border-t border-white/8">
+                <th scope="row" class="py-3 text-left font-normal">
+                  <span class="flex items-center gap-2">
+                    <img
+                      src={icon.src}
+                      alt=""
+                      width="16"
+                      height="16"
+                      loading="lazy"
+                      class="size-4 shrink-0 rounded-[3px]"
+                    />
+                    {page}
+                  </span>
+                </th>
+                <td class="text-brand">{wappy} ms</td>
+                <td>
+                  <UsageBar
+                    value={wappalyzer}
+                    max={200}
+                    unit="ms"
+                    tool="wappalyzer"
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </UsageCard>
+
+      <UsageCard
+        title="Memory"
+        unit="MB"
+        wappy={Math.max(...scanHeap)}
+        wappalyzer={wappalyzerHeapMB.end}
+      >
+        <Fragment slot="caption">
+          Wappy at its largest scan, Wappalyzer after five page loads. Measured
+          as JS heap in each extension’s background worker.
+        </Fragment>
+        <table class="w-full text-right text-xs tabular-nums sm:text-sm">
+          <caption class="sr-only">
+            Background worker memory in megabytes
+          </caption>
+          {memory.map(({ name, tool, color, readings }) => (
+            <tbody class="not-first-of-type:before:block not-first-of-type:before:h-4">
+              <tr>
+                <th
+                  scope="rowgroup"
+                  colspan="2"
+                  class:list={["pb-2 text-left text-xs font-normal", color]}
+                >
+                  {name}
+                </th>
+              </tr>
+              {readings.map(({ label, value }) => (
+                <tr class="border-t border-white/8">
+                  <th scope="row" class="py-3 text-left font-normal">
+                    {label}
+                  </th>
+                  <td class="w-[60%]">
+                    <UsageBar value={value} max={50} unit="MB" tool={tool} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </UsageCard>
+    </div>
+
+    <article
+      data-reveal
+      class="surface rounded-4xl border border-white/10 p-6 md:p-10"
+    >
+      <h3 class="text-3xl tracking-tight">Same pages, side by side</h3>
+      <p class="mt-3 text-sm leading-relaxed text-white/75">
+        Technologies each extension detects with at least 50% confidence. Wappy
+        marks a match “implied” when another match brought it in.
+      </p>
+      {/* Below lg each row stacks: the site, its three counts, then the two lists. */}
+      <table class="mt-6 w-full text-left text-sm max-lg:block">
+        <thead class="text-xs text-muted-foreground max-lg:hidden">
+          <tr>
+            {[
+              "Site",
+              "Wappy",
+              "Wappalyzer",
+              "Both",
+              "Only Wappy",
+              "Only Wappalyzer",
+            ].map((label) => (
+              <th scope="col" class="pr-6 pb-3 font-normal last:pr-0">
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="max-lg:block">
+          {scans.map(({ site, icon, wappy, wappalyzer, both }) => (
+            <tr class="border-t border-white/10 align-top max-lg:grid max-lg:grid-cols-3 max-lg:gap-x-4 max-lg:gap-y-4 max-lg:py-5">
+              <th
+                scope="row"
+                class="font-normal max-lg:col-span-3 lg:py-4 lg:pr-6"
+              >
+                <span class="flex h-6 items-center gap-2">
+                  <img
+                    src={icon.src}
+                    alt=""
+                    width="16"
+                    height="16"
+                    loading="lazy"
+                    class="size-4 shrink-0 rounded-[3px]"
+                  />
+                  {site}
+                </span>
+              </th>
+              {[
+                { label: "Wappy", count: both + wappy.length },
+                { label: "Wappalyzer", count: both + wappalyzer.length },
+                { label: "Both", count: both },
+              ].map(({ label, count }) => (
+                <td class="leading-6 font-semibold tabular-nums lg:py-4 lg:pr-6">
+                  <span class="block text-xs font-normal text-muted-foreground lg:hidden">
+                    {label}
+                  </span>
+                  {count}
+                </td>
+              ))}
+              {[
+                { label: "Only Wappy", techs: wappy, color: "text-brand" },
+                {
+                  label: "Only Wappalyzer",
+                  techs: wappalyzer,
+                  color: "text-[#d6c6ff]",
+                },
+              ].map(({ label, techs, color }) => (
+                <td
+                  class:list={[
+                    "max-lg:col-span-3 lg:w-[34%] lg:py-4 lg:pr-6 lg:last:pr-0",
+                    techs.length === 0 && "max-lg:hidden",
+                  ]}
+                >
+                  <span class="mb-2 block text-xs text-muted-foreground lg:hidden">
+                    {label}
+                  </span>
+                  {techs.length === 0 && <span class="sr-only">None</span>}
+                  <ul class="flex flex-wrap gap-1.5">
+                    {techs.map(({ name, score }) => {
+                      const src = techIconUrl(name);
+                      return (
+                        <li class="flex h-6 items-center gap-1.5 rounded-md bg-white/7 pr-2 pl-1 text-xs whitespace-nowrap">
+                          <span
+                            aria-hidden="true"
+                            class="flex size-4.5 shrink-0 items-center justify-center rounded-sm bg-white p-px text-[10px] font-bold text-black"
+                          >
+                            {src ? (
+                              <img
+                                src={src}
+                                alt=""
+                                width="16"
+                                height="16"
+                                loading="lazy"
+                                class="size-full object-contain"
+                              />
+                            ) : (
+                              name.charAt(0)
+                            )}
+                          </span>
+                          {name}
+                          <span
+                            class:list={[
+                              "text-[11px] tabular-nums",
+                              typeof score === "number"
+                                ? score >= 75
+                                  ? color
+                                  : "text-amber-300"
+                                : "text-white/55",
+                            ]}
+                          >
+                            {typeof score === "number" ? `${score}%` : score}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-4 border-t border-white/10 pt-5 text-xs leading-relaxed text-muted-foreground">
+        Wappy v0.0.1 vs Wappalyzer 6.12.16, Dec 2026. Both can be wrong, even at
+        100%: Leafly on nextjs.org looks like a Wappalyzer false positive. On
+        linear.app, GitLab, Zendesk, Ruby on Rails and Vue.js look like Wappy
+        ones, and it may have mistaken Vinext for Next.js.
+      </p>
+    </article>
+    <p class="px-2 text-center text-xs leading-relaxed text-balance text-muted-foreground">
+      One run on one machine, with both extensions in the same browser. CPU and
+      heap measured in Chrome DevTools. Results vary by page and device.
+    </p>
+  </div>
+
+  <div
+    id="history"
+    tabindex="-1"
+    data-reveal
+    class="mt-20 grid scroll-mt-24 items-center gap-8 md:grid-cols-[2fr_3fr] md:gap-12"
+  >
+    <div class="px-2 md:pl-6">
+      <h3 class="text-3xl tracking-tight md:text-4xl">Revisit a scan</h3>
+      <p class="mt-3 text-sm leading-relaxed text-white/75">
+        Search Wappy’s local history by URL or technology. Reopen a report to
+        check its security header grade (A+ to F), spot headers that reveal
+        server details, or trace technologies to first- and third-party domains.
+      </p>
+    </div>
+    <div class="fade-bottom rounded-3xl border border-white/15 bg-white/5 p-2">
+      <Img
+        src={history}
+        className="rounded-2xl"
+        alt="Wappy History showing the saved security header checks for linear.app"
+      />
+    </div>
+  </div>
+</section>

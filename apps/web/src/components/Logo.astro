@@ -1,0 +1,33 @@
+---
+import { cn } from "~/lib/utils";
+
+// The Wappy mark from apps/extension/assets/wappy.svg, drawn in the current colour.
+interface Props {
+  className?: string;
+  markClassName?: string;
+  showName?: boolean;
+}
+const { className, markClassName, showName = true } = Astro.props;
+---
+
+<span class={cn("flex items-center gap-2 font-bold tracking-tight", className)}>
+  <svg
+    viewBox="20 20 88 90"
+    aria-hidden="true"
+    class={cn("size-5", markClassName)}
+    fill="none"
+    stroke="currentColor"
+    stroke-width="9"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  >
+    <path d="M64 28 100 47 64 66 28 47Z" fill="currentColor"></path>
+    <path d="M28 66 64 85 100 66"></path>
+    <path d="M28 83 64 102 100 83"></path>
+    <g fill="var(--background)" stroke="none">
+      <ellipse cx="55" cy="47" rx="4" ry="5.5" />
+      <ellipse cx="73" cy="47" rx="4" ry="5.5" />
+    </g>
+  </svg>
+  {showName && "Wappy"}
+</span>

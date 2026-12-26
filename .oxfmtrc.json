@@ -2,8 +2,25 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "printWidth": 80,
   "sortTailwindcss": {
-    "stylesheet": "./components/ui/theme.css",
+    "stylesheet": "./apps/extension/components/ui/theme.css",
     "functions": ["clsx", "cn"]
   },
-  "ignorePatterns": ["bun.lock", "public/tech/**"]
+  "ignorePatterns": [
+    "bun.lock",
+    ".ref",
+    "apps/extension/public/tech/**",
+    "apps/web/.astro",
+    "apps/web/dist"
+  ],
+  "overrides": [
+    {
+      "files": ["apps/web/**"],
+      "options": {
+        "sortTailwindcss": {
+          "stylesheet": "./apps/web/src/styles/global.css",
+          "functions": ["clsx", "cn"]
+        }
+      }
+    }
+  ]
 }

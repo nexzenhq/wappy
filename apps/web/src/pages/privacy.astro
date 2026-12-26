@@ -1,0 +1,115 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import { REPO } from "~/lib/data/siteData";
+import { HISTORY_LIMIT } from "@/lib/history";
+
+const sections = {
+  scan: "What Wappy reads",
+  network: "What leaves your browser",
+  history: "Your scan history",
+  permissions: "Browser permissions",
+  contact: "Questions and updates",
+};
+---
+
+<Layout
+  title="Privacy policy"
+  description="What the Wappy browser extension reads, how it stores scan reports on your device and how to delete them."
+>
+  <article class="mx-auto grid max-w-6xl gap-10 px-6 pt-28 pb-24 md:pt-36 lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <header class="lg:sticky lg:top-28 lg:self-start">
+      <h1 class="font-heading text-5xl font-extrabold tracking-tight">
+        Privacy policy
+      </h1>
+      <p class="mt-3 text-sm text-muted-foreground">
+        Updated <time datetime="2026-12-26">December 26, 2026</time>
+      </p>
+      <nav
+        aria-label="On this page"
+        class="mt-9 grid gap-3 border-l border-white/15 pl-5 text-sm text-muted-foreground max-lg:hidden"
+      >
+        {Object.entries(sections).map(([id, label]) => (
+          <a href={`#${id}`} class="hover:text-white">
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <div class="max-w-2xl space-y-4 leading-relaxed text-white/75 [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-10 [&_h2]:scroll-mt-24 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-white">
+      <p class="text-lg text-white">
+        Wappy scans a page when you click the extension. Reports stay in your
+        browser. Wappy has no server and uses no analytics or advertising.
+      </p>
+
+      <h2 id="scan">{sections.scan}</h2>
+      <p>
+        To identify technologies, Wappy checks the active page’s address, HTML,
+        styles, metadata, scripts, JavaScript properties and cookies that the
+        page’s scripts can read. It also looks at response headers and the
+        resources the page loaded, including their addresses and transfer sizes.
+      </p>
+      <p>
+        Wappy matches these signals on your device. The detection rules and
+        technology icons come with the extension.
+      </p>
+
+      <h2 id="network">{sections.network}</h2>
+      <p>
+        To check security headers, Wappy requests the inspected page again
+        without cookies or login credentials. It reads the response headers and
+        skips the body. The site can see this request, including your IP address
+        and the requested URL.
+      </p>
+      <p>
+        Wappy does not upload, sell or share your reports. If you follow a link
+        in a report, your browser opens that site. If you copy or export a
+        report, check it for private addresses or other sensitive details before
+        sharing it.
+      </p>
+
+      <h2 id="history">{sections.history}</h2>
+      <p>
+        Wappy saves the latest report for each scanned URL in the extension’s
+        local browser storage. A report includes the address (including query
+        parameters, with the fragment removed), scan time, detections and
+        evidence, security checks, and domains contacted. Wappy does not sync
+        this history across devices.
+      </p>
+      <p>
+        By default, Wappy keeps the newest {HISTORY_LIMIT} pages. Turn on{" "}
+        <strong>Keep forever</strong> in History to remove that limit. Turn it
+        off to trim older entries. You can delete an individual report or choose{" "}
+        <strong>Clear all</strong>. Exported files are separate and must be
+        deleted separately.
+      </p>
+
+      <h2 id="permissions">{sections.permissions}</h2>
+      <dl class="grid gap-4 [&_dt]:font-mono [&_dt]:text-sm [&_dt]:text-brand">
+        <div>
+          <dt>activeTab</dt>
+          <dd>Gives Wappy temporary access to the tab you choose.</dd>
+        </div>
+        <div>
+          <dt>scripting</dt>
+          <dd>Runs the checks that collect page signals in that tab.</dd>
+        </div>
+        <div>
+          <dt>storage</dt>
+          <dd>Keeps reports and your history preference on this device.</dd>
+        </div>
+        <div>
+          <dt>unlimitedStorage</dt>
+          <dd>Lets a large history grow beyond the default storage quota.</dd>
+        </div>
+      </dl>
+
+      <h2 id="contact">{sections.contact}</h2>
+      <p>
+        We’ll update this page if the extension’s data practices change. You can{" "}
+        <a href={REPO}>review the source</a> or{" "}
+        <a href={`${REPO}/issues/new`}>ask a question on GitHub</a>. Issues are
+        public, so please leave out personal information and private URLs.
+      </p>
+    </div>
+  </article>
+</Layout>

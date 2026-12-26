@@ -1,40 +1,33 @@
 {
-  "name": "wappy",
-  "version": "0.0.1",
+  "name": "@wappy/monorepo",
   "private": true,
-  "description": "Lightweight, open-source tech stack detector for the browser.",
+  "workspaces": [
+    "apps/*"
+  ],
   "type": "module",
   "scripts": {
-    "dev": "wxt",
-    "build": "wxt build",
-    "zip": "wxt zip",
-    "check": "bun check --no-script",
+    "dev": "bun run --filter @wappy/extension dev",
+    "dev:firefox": "bun run --filter @wappy/extension dev:firefox",
+    "dev:web": "bun run --filter @wappy/web dev",
+    "dev:web:stop": "bun run --filter @wappy/web stop",
+    "shot": "bun run --filter @wappy/web shot",
+    "build": "bun run --filter './apps/*' build",
+    "build:firefox": "bun run --filter @wappy/extension build:firefox",
+    "zip": "bun run --filter @wappy/extension zip",
+    "zip:firefox": "bun run --filter @wappy/extension zip:firefox",
+    "size": "bun run --filter @wappy/extension size",
+    "tech-data": "bun run --filter @wappy/extension tech-data",
+    "check": "bun run --filter './apps/*' check",
+    "test": "bun run --filter './apps/*' test",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "test": "bun test --pass-with-no-tests tests/",
-    "size": "bun scripts/check-size.ts",
-    "verify": "bun run check && bun run lint && bun run format:check && bun run test",
-    "postinstall": "wxt prepare",
-    "tech-data": "bun scripts/build-tech-data.ts"
-  },
-  "dependencies": {
-    "@base-ui/react": "^1.10.0",
-    "clsx": "^2.1.1",
-    "preact": "^11.3.0"
+    "verify": "bun run check && bun run lint && bun run format:check && bun run test"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@types/bun": "^1.5.0",
     "oxfmt": "^0.84.0",
-    "oxlint": "^1.99.0",
-    "sharp": "^0.35.6",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^7.1.2",
-    "vite": "^8.4.6",
-    "web-ext": "^10.10.0",
-    "wxt": "^0.21.5"
+    "oxlint": "^1.99.0"
   },
   "engines": {
     "node": ">=22"
