@@ -25,7 +25,6 @@ const FAVICONS_DIR = join(PUBLIC_DIR, "favicons");
 const SOURCE_SVG = join(PUBLIC_DIR, "favicon.svg");
 
 const SVG_VIEWBOX = 128;
-const MASKABLE_SAFE_RATIO = 0.8;
 const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
 
 type PngTarget = {
@@ -112,19 +111,13 @@ const renderPng = async (svg: string, size: number): Promise<Uint8Array> => {
 };
 
 /** Launchers and iOS cut their own shape, so give them square corners instead of see-through ones. */
-const squareCorners = (svg: string) => svg.replace(' rx="185"', "");
+const squareCorners = (svg: string) => svg.replace(' rx="34"', "");
 
-/** Shrinks the white mark (the last path) into Android's safe zone. The sky still fills the icon. */
-const insetMark = (svg: string) => {
-	const inset = (1024 * (1 - MASKABLE_SAFE_RATIO)) / 2;
-	const mark = svg.lastIndexOf("<path");
-	return `${svg.slice(0, mark)}<path transform="translate(${inset} ${inset}) scale(${MASKABLE_SAFE_RATIO})"${svg.slice(mark + 5)}`;
-};
-
+// The original mark already fits inside the maskable icon's safe circle.
 const SHAPES = {
-	rounded: (svg: string) => svg,
-	square: squareCorners,
-	maskable: (svg: string) => insetMark(squareCorners(svg)),
+  rounded: (svg: string) => svg,
+  square: squareCorners,
+  maskable: squareCorners,
 };
 
 const formatBytes = (bytes: number): string => {

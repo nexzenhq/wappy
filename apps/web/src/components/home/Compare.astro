@@ -1,9 +1,122 @@
 ---
-// Placeholder: the Wappy vs Wappalyzer comparison goes here.
+import Img from "~/components/utils/Img.astro";
+import history from "~/assets/compare/history.webp";
+import { pageLoads, scans, wappalyzerHeapMB } from "~/lib/data/compare";
+
+const range = (values: number[]) =>
+  `${Math.round(Math.min(...values))} to ${Math.round(Math.max(...values))}`;
+const pageCpu = pageLoads.map(({ wappalyzer }) => wappalyzer);
+const average = Math.round(pageCpu.reduce((sum, ms) => sum + ms, 0) / pageCpu.length);
+const columns = "grid grid-cols-[1fr_19%_27%_15%_1.25rem] items-center text-center";
 ---
 
-<section id="compare" class="mx-auto max-w-6xl scroll-mt-24 px-6 pt-24 pb-28">
-  <h2 class="text-center text-4xl tracking-[-0.04em] md:text-6xl">
-    Wappy vs Wappalyzer
+<section id="compare" aria-labelledby="compare-title" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 pb-24 md:pt-32">
+  <h2 id="compare-title" data-reveal class="mb-10 text-center text-[clamp(1.75rem,7.8vw,4rem)] leading-tight tracking-[-0.045em]">
+    Wappy <span class="text-white/45">vs</span> Wappalyzer
   </h2>
+
+  <div class="grid gap-5">
+    <article data-reveal class="surface relative isolate grid items-center gap-7 overflow-hidden rounded-4xl border border-white/10 p-6 md:p-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_0%_0%,#4363eb30,transparent_58%)]"></div>
+      <div>
+        <h3 class="text-3xl tracking-tight">While you browse</h3>
+        <dl class="my-6 flex gap-8">
+          {[
+            { name: "Wappy", value: 0, color: "text-brand" },
+            { name: "Wappalyzer", value: average, color: "text-[#d6c6ff]" },
+          ].map(({ name, value, color }) => (
+            <div>
+              <dt class="text-sm text-white/80">{name}</dt>
+              <dd class:list={["mt-1 text-5xl font-semibold tracking-[-0.06em]", color]}>
+                {value}<span class="ml-1 text-2xl tracking-tight">ms</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p class="text-sm leading-relaxed text-white/75">
+          Average CPU time per page load. Wappy waited for a click. Wappalyzer used {range(pageCpu)} ms on each page and its worker heap reached {Math.round(wappalyzerHeapMB)} MB after five loads.
+        </p>
+      </div>
+      <table class="w-full text-right text-xs tabular-nums sm:text-sm">
+        <caption class="sr-only">CPU time per page load in milliseconds</caption>
+        <thead class="text-xs text-muted-foreground">
+          <tr>
+            <th scope="col" class="pb-2 text-left font-normal">Page</th>
+            <th scope="col" class="pb-2 font-normal text-brand">Wappy</th>
+            <th scope="col" class="w-[45%] pb-2 font-normal text-[#d6c6ff] sm:w-[55%]">Wappalyzer</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pageLoads.map(({ page, wappy, wappalyzer }) => (
+            <tr class="border-t border-white/8">
+              <th scope="row" class="py-3 text-left font-normal">{page}</th>
+              <td class="text-brand">{wappy} ms</td>
+              <td>
+                <div class="flex items-center gap-2 pl-3 sm:pl-6">
+                  <div class="h-2.5 flex-1 rounded-sm bg-white/5" aria-hidden="true">
+                    <div class="h-full rounded-sm bg-linear-to-r from-[#7564ac] to-[#c7afff]" style={{width: `${wappalyzer / 200 * 100}%`}}></div>
+                  </div>
+                  <span class="w-14 text-[#e6deff]">{Math.round(wappalyzer)} ms</span>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="border-t border-white/10 pt-5 text-sm leading-relaxed text-muted-foreground lg:col-span-2 lg:-mt-8">
+        <strong class="font-medium text-brand">When you click,</strong> Wappy’s worker used {range(scans.map(scan => scan.workerMs))} ms of CPU time and {range(scans.map(scan => scan.heapMB))} MB of heap per scan across the four sites below.
+      </p>
+    </article>
+
+    <article data-reveal class="surface grid items-start gap-7 rounded-4xl border border-white/10 p-6 md:p-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <div>
+        <h3 class="text-3xl tracking-tight">What each tool found</h3>
+        <p class="mt-3 text-sm leading-relaxed text-white/75">
+          A longer list can include false positives. On linear.app, Wappy reported Next.js while Wappalyzer reported Vinext.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-white/75">
+          Open a technology in Wappy to check the evidence, confidence and version, or see which other match implied it.
+        </p>
+      </div>
+      <div>
+        <div aria-hidden="true" class:list={[columns, "pb-2 text-[11px] text-muted-foreground sm:text-xs"]}>
+          <span class="text-left">Site</span>
+          <span class="text-brand">Wappy</span>
+          <span class="text-[#d6c6ff]">Wappalyzer</span>
+          <span>Both</span>
+        </div>
+        {scans.map(({ site, wappy, wappalyzer, both, note }) => (
+          <details class="group border-t border-white/10">
+            <summary class:list={[columns, "cursor-pointer list-none rounded-sm py-4 text-xs tabular-nums hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-brand sm:text-sm [&::-webkit-details-marker]:hidden"]}>
+              <span class="text-left">{site}</span>
+              <span class="text-brand"><span class="sr-only">Wappy </span>{both + wappy.length}</span>
+              <span class="text-[#d6c6ff]"><span class="sr-only">Wappalyzer </span>{both + wappalyzer.length}</span>
+              <span class="text-white/75"><span class="sr-only">Both </span>{both}</span>
+              <svg viewBox="0 0 16 16" class="size-4 justify-self-end text-white/60 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            </summary>
+            <div class="grid gap-3 pb-5 text-xs leading-relaxed text-white/75 sm:text-sm">
+              <p><strong class="block font-medium text-brand">Only Wappy</strong>{wappy.join(", ")}</p>
+              <p><strong class="block font-medium text-[#d6c6ff]">Only Wappalyzer</strong>{wappalyzer.join(", ") || "None"}</p>
+              {note && <p class="border-l-2 border-brand/50 pl-3">{note}</p>}
+            </div>
+          </details>
+        ))}
+      </div>
+    </article>
+    <p class="px-2 text-center text-xs leading-relaxed text-balance text-muted-foreground">
+      One run on one machine, with both extensions in the same browser. CPU and heap measured in Chrome DevTools. Results vary by page and device.
+    </p>
+  </div>
+
+  <div id="history" data-reveal class="mt-20 grid scroll-mt-24 items-center gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
+    <div class="px-2 md:pl-6">
+      <h3 class="text-3xl tracking-tight md:text-4xl">Revisit a scan</h3>
+      <p class="mt-3 text-sm leading-relaxed text-white/75">
+        Search Wappy’s local history by URL or technology. Reopen a report to see its A+ to F security grade, check which headers reveal server details, or trace technologies to first- and third-party domains.
+      </p>
+    </div>
+    <div class="fade-bottom rounded-3xl border border-white/15 bg-white/5 p-2">
+      <Img src={history} width={history.width} height={history.height} className="rounded-2xl" alt="Wappy History showing the saved security header checks for linear.app" />
+    </div>
+  </div>
 </section>

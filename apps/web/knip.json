@@ -1,4 +1,4 @@
 {
   "$schema": "./node_modules/knip/schema.json",
-  "entry": ["src/components/utils/**/*.astro", "src/lib/**/*.ts", "src/types/**/*.ts"]
+  "project": ["src/**/*.{ts,tsx,astro}", "scripts/**/*.ts"]
 }

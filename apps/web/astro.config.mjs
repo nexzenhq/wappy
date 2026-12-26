@@ -18,7 +18,11 @@ export default defineConfig({
   build: { format: "file" },
   vite: {
     plugins: [tailwindcss()],
+    // Base UI must resolve React through Preact compat during prerendering too.
+    ssr: { noExternal: [/^@base-ui\//] },
+    optimizeDeps: { include: ["preact", "preact/hooks", "preact/compat", "preact/jsx-runtime"] },
     resolve: {
+      dedupe: ["preact"],
       alias: {
         "~": fileURLToPath(new URL("./src", import.meta.url)),
         // The extension imports its own files as "@/...". Matches tsconfig.json.
