@@ -13,5 +13,11 @@
     "builtin": true,
     "browser": true
   },
-  "ignorePatterns": [".wxt/**", ".output/**"]
+  "ignorePatterns": [
+    "**/.wxt/**",
+    "**/.output/**",
+    "**/.astro/**",
+    "**/dist/**",
+    ".ref/**"
+  ]
 }

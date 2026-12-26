@@ -135,6 +135,18 @@ export const analyzeTab = async (tabId: number): Promise<Report> => {
     throw new Error("Could not read this page.");
 
   const globals = sanitizeGlobals(globalsResults?.[0]?.result, data.query);
+  return buildReport(data, page, globals);
+};
+
+/**
+ * Turns collected signals into a report. Pure, so the website's popup demo
+ * runs the same pipeline on sample signals.
+ */
+export const buildReport = (
+  data: Pick<TechData, "patterns" | "meta">,
+  page: PageData,
+  globals: GlobalsResult,
+): Report => {
   const hits = matchTechnologies(data.patterns, {
     ...page,
     js: globals.js,

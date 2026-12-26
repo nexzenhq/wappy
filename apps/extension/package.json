@@ -1,0 +1,32 @@
+{
+  "name": "@wappy/extension",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Lightweight, open-source tech stack detector for the browser.",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "check": "bun check --no-script",
+    "test": "bun test --pass-with-no-tests tests/",
+    "size": "bun scripts/check-size.ts",
+    "postinstall": "wxt prepare",
+    "tech-data": "bun scripts/build-tech-data.ts"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "clsx": "^2.1.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.5.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "web-ext": "^10.10.0",
+    "wxt": "^0.21.5"
+  }
+}
