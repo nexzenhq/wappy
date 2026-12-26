@@ -37,7 +37,6 @@ export const scans = [
       "Webpack",
     ],
     wappalyzer: ["Leafly", "Preact", "React Aria"],
-    note: "Wappalyzer’s Leafly match looks like a false positive.",
   },
   {
     site: "linear.app",
@@ -61,7 +60,6 @@ export const scans = [
       "Zendesk",
     ],
     wappalyzer: ["Base UI", "LinkedIn Insight Tag", "Vinext"],
-    note: "Wappy may have mistaken Vinext for Next.js. GitLab, Zendesk, Ruby on Rails and Vue.js also look like false positives.",
   },
   {
     site: "stripe.com",

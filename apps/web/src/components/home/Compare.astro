@@ -2,6 +2,7 @@
 import Img from "~/components/utils/Img.astro";
 import history from "~/assets/compare/history.webp";
 import { pageLoads, scans, wappalyzerHeapMB } from "~/lib/data/compare";
+import { techIconUrl } from "~/lib/data/techIcons";
 
 const range = (values: number[]) =>
   `${Math.round(Math.min(...values))} to ${Math.round(Math.max(...values))}`;
@@ -9,8 +10,6 @@ const pageCpu = pageLoads.map(({ wappalyzer }) => wappalyzer);
 const average = Math.round(
   pageCpu.reduce((sum, ms) => sum + ms, 0) / pageCpu.length,
 );
-const columns =
-  "grid grid-cols-[1fr_19%_27%_15%_1.25rem] items-center text-center";
 ---
 
 <section
@@ -129,91 +128,115 @@ const columns =
 
     <article
       data-reveal
-      class="surface grid items-start gap-7 rounded-4xl border border-white/10 p-6 md:p-10 lg:grid-cols-[2fr_3fr] lg:gap-16"
+      class="surface rounded-4xl border border-white/10 p-6 md:p-10"
     >
-      <div>
-        <h3 class="text-3xl tracking-tight">Technologies detected</h3>
-        <p class="mt-3 text-sm leading-relaxed text-white/75">
-          Both tools can be wrong. On linear.app, Wappy reported Next.js while
-          Wappalyzer reported Vinext. Expand a row to see where the lists
-          differ.
-        </p>
-        <p class="mt-3 text-sm leading-relaxed text-white/75">
-          Open a technology in Wappy to check the evidence, confidence and
-          version, or see which other match implied it.
-        </p>
-      </div>
-      <div>
-        <div
-          aria-hidden="true"
-          class:list={[
-            columns,
-            "pb-2 text-[11px] text-muted-foreground sm:text-xs",
-          ]}
-        >
-          <span class="text-left">Site</span>
-          <span class="text-brand">Wappy</span>
-          <span class="text-[#d6c6ff]">Wappalyzer</span>
-          <span>Both</span>
-        </div>
-        {scans.map(({ site, icon, wappy, wappalyzer, both, note }) => (
-          <details class="group border-t border-white/10">
-            <summary
-              class:list={[
-                columns,
-                "cursor-pointer list-none rounded-sm py-4 text-xs tabular-nums hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-brand sm:text-sm [&::-webkit-details-marker]:hidden",
-              ]}
-            >
-              <span class="flex items-center gap-2 text-left">
-                <img
-                  src={icon.src}
-                  alt=""
-                  width="16"
-                  height="16"
-                  loading="lazy"
-                  class="size-4 shrink-0 rounded-[3px]"
-                />
-                {site}
-              </span>
-              <span class="text-brand">
-                <span class="sr-only">Wappy </span>
-                {both + wappy.length}
-              </span>
-              <span class="text-[#d6c6ff]">
-                <span class="sr-only">Wappalyzer </span>
-                {both + wappalyzer.length}
-              </span>
-              <span class="text-white/75">
-                <span class="sr-only">Both </span>
-                {both}
-              </span>
-              <svg
-                viewBox="0 0 16 16"
-                class="size-4 justify-self-end text-white/60 group-open:rotate-180"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                aria-hidden="true"
+      <h3 class="text-3xl tracking-tight">Same pages, side by side</h3>
+      <p class="mt-3 text-sm leading-relaxed text-white/75">
+        Technologies each extension reports. Wappalyzer counts what its popup
+        shows (50%+ confidence).
+      </p>
+      {/* Below lg each row stacks: the site, its three counts, then the two lists. */}
+      <table class="mt-6 w-full text-left text-sm max-lg:block">
+        <thead class="text-xs text-muted-foreground max-lg:hidden">
+          <tr>
+            {[
+              "Site",
+              "Wappy",
+              "Wappalyzer",
+              "Both",
+              "Only Wappy",
+              "Only Wappalyzer",
+            ].map((label) => (
+              <th scope="col" class="pr-6 pb-3 font-normal last:pr-0">
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="max-lg:block">
+          {scans.map(({ site, icon, wappy, wappalyzer, both }) => (
+            <tr class="border-t border-white/10 align-top max-lg:grid max-lg:grid-cols-3 max-lg:gap-x-4 max-lg:gap-y-4 max-lg:py-5">
+              <th
+                scope="row"
+                class="font-normal max-lg:col-span-3 lg:py-4 lg:pr-6"
               >
-                <path d="m3 6 5 5 5-5" />
-              </svg>
-            </summary>
-            <div class="grid gap-3 pb-5 text-xs leading-relaxed text-white/75 sm:text-sm">
-              <p>
-                <strong class="block font-medium text-brand">Only Wappy</strong>
-                {wappy.join(", ")}
-              </p>
-              <p>
-                <strong class="block font-medium text-[#d6c6ff]">
-                  Only Wappalyzer
-                </strong>
-                {wappalyzer.join(", ") || "None"}
-              </p>
-              {note && <p class="border-l-2 border-brand/50 pl-3">{note}</p>}
-            </div>
-          </details>
-        ))}
-      </div>
+                <span class="flex h-6 items-center gap-2">
+                  <img
+                    src={icon.src}
+                    alt=""
+                    width="16"
+                    height="16"
+                    loading="lazy"
+                    class="size-4 shrink-0 rounded-[3px]"
+                  />
+                  {site}
+                </span>
+              </th>
+              {[
+                { label: "Wappy", count: both + wappy.length },
+                { label: "Wappalyzer", count: both + wappalyzer.length },
+                { label: "Both", count: both },
+              ].map(({ label, count }) => (
+                <td class="leading-6 font-semibold tabular-nums lg:py-4 lg:pr-6">
+                  <span class="block text-xs font-normal text-muted-foreground lg:hidden">
+                    {label}
+                  </span>
+                  {count}
+                </td>
+              ))}
+              {[
+                { label: "Only Wappy", names: wappy },
+                { label: "Only Wappalyzer", names: wappalyzer },
+              ].map(({ label, names }) => (
+                <td
+                  class:list={[
+                    "max-lg:col-span-3 lg:w-[34%] lg:py-4 lg:pr-6 lg:last:pr-0",
+                    names.length === 0 && "max-lg:hidden",
+                  ]}
+                >
+                  <span class="mb-2 block text-xs text-muted-foreground lg:hidden">
+                    {label}
+                  </span>
+                  {names.length === 0 && <span class="sr-only">None</span>}
+                  <ul class="flex flex-wrap gap-1.5">
+                    {names.map((name) => {
+                      const src = techIconUrl(name);
+                      return (
+                        <li class="flex h-6 items-center gap-1.5 rounded-md bg-white/7 pr-2 pl-1 text-xs whitespace-nowrap">
+                          <span
+                            aria-hidden="true"
+                            class="flex size-4.5 shrink-0 items-center justify-center rounded-sm bg-white p-px text-[10px] font-bold text-black"
+                          >
+                            {src ? (
+                              <img
+                                src={src}
+                                alt=""
+                                width="16"
+                                height="16"
+                                loading="lazy"
+                                class="size-full object-contain"
+                              />
+                            ) : (
+                              name.charAt(0)
+                            )}
+                          </span>
+                          {name}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-4 border-t border-white/10 pt-5 text-xs leading-relaxed text-muted-foreground">
+        Wappy v0.0.1 vs Wappalyzer 6.12.16, Dec 2026. Both can be wrong: Leafly
+        on nextjs.org looks like a Wappalyzer false positive. On linear.app,
+        GitLab, Zendesk, Ruby on Rails and Vue.js look like Wappy ones, and it
+        may have mistaken Vinext for Next.js.
+      </p>
     </article>
     <p class="px-2 text-center text-xs leading-relaxed text-balance text-muted-foreground">
       One run on one machine, with both extensions in the same browser. CPU and
