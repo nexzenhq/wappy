@@ -1,0 +1,29 @@
+---
+interface Props {
+  value: number;
+  /** The value that fills the whole track. */
+  max: number;
+  unit: string;
+  tool: "wappy" | "wappalyzer";
+}
+const { value, max, unit, tool } = Astro.props;
+---
+
+<div class="flex items-center gap-2 pl-3 sm:pl-6">
+  <div class="h-2.5 flex-1 rounded-sm bg-white/5" aria-hidden="true">
+    <div
+      class:list={[
+        "h-full rounded-sm bg-linear-to-r",
+        tool === "wappy"
+          ? "from-[#4363eb] to-brand"
+          : "from-[#7564ac] to-[#c7afff]",
+      ]}
+      style={{ width: `${(value / max) * 100}%` }}
+    ></div>
+  </div>
+  <span
+    class:list={["w-14", tool === "wappy" ? "text-brand" : "text-[#e6deff]"]}
+  >
+    {Math.round(value)} {unit}
+  </span>
+</div>

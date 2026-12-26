@@ -17,7 +17,8 @@ export const pageLoads = [
   { page: "Hacker News", icon: hackernews, wappy: 0, wappalyzer: 197.1 },
 ];
 
-export const wappalyzerHeapMB = 46.2;
+// Wappalyzer's worker heap before and after the five page loads above.
+export const wappalyzerHeapMB = { start: 20.8, end: 46.2 };
 
 // The two lists contain differences only. Add the overlap to get each extension's total.
 export const scans = [

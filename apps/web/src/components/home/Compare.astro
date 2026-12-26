@@ -1,4 +1,6 @@
 ---
+import UsageBar from "~/components/home/UsageBar.astro";
+import UsageCard from "~/components/home/UsageCard.astro";
 import Img from "~/components/utils/Img.astro";
 import history from "~/assets/compare/history.webp";
 import { pageLoads, scans, wappalyzerHeapMB } from "~/lib/data/compare";
@@ -26,105 +28,127 @@ const average = Math.round(
   </h2>
 
   <div class="grid gap-5">
-    <article
-      data-reveal
-      class="surface relative isolate grid items-center gap-7 overflow-hidden rounded-4xl border border-white/10 p-6 md:p-10 lg:grid-cols-[2fr_3fr] lg:gap-16"
-    >
-      <div
-        aria-hidden="true"
-        class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_0%_0%,#4363eb30,transparent_58%)]"
-      ></div>
-      <div>
-        <h3 class="text-3xl tracking-tight">While you browse</h3>
-        <dl class="my-6 flex gap-8">
-          {[
-            { name: "Wappy", value: 0, color: "text-brand" },
-            { name: "Wappalyzer", value: average, color: "text-[#d6c6ff]" },
-          ].map(({ name, value, color }) => (
-            <div>
-              <dt class="text-sm text-white/80">{name}</dt>
-              <dd
-                class:list={[
-                  "mt-1 text-5xl font-semibold tracking-[-0.06em]",
-                  color,
-                ]}
-              >
-                {value}
-                <span class="ml-1 text-2xl tracking-tight">ms</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p class="text-sm leading-relaxed text-white/75">
-          Average CPU time per page load. Wappy sleeps until you click.
-          Wappalyzer used {range(pageCpu)} ms per page. Its worker heap reached{" "}
-          {Math.round(wappalyzerHeapMB)} MB after five loads.
-        </p>
-      </div>
-      <table class="w-full text-right text-xs tabular-nums sm:text-sm">
-        <caption class="sr-only">
-          CPU time per page load in milliseconds
-        </caption>
-        <thead class="text-xs text-muted-foreground">
-          <tr>
-            <th scope="col" class="pb-2 text-left font-normal">
-              Page
-            </th>
-            <th scope="col" class="pb-2 font-normal text-brand">
-              Wappy
-            </th>
-            <th
-              scope="col"
-              class="w-[45%] pb-2 font-normal text-[#d6c6ff] sm:w-[55%]"
-            >
-              Wappalyzer
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {pageLoads.map(({ page, icon, wappy, wappalyzer }) => (
+    <div class="grid gap-5 lg:grid-cols-2">
+      <UsageCard title="CPU" unit="ms" wappy={0} wappalyzer={average}>
+        <Fragment slot="caption">
+          Average per page load. Wappalyzer runs on every page you open. Wappy
+          waits for your click, then uses{" "}
+          {range(scans.map((scan) => scan.workerMs))} ms per scan.
+        </Fragment>
+        <table class="w-full text-right text-xs tabular-nums sm:text-sm">
+          <caption class="sr-only">
+            CPU time per page load in milliseconds
+          </caption>
+          <thead class="text-xs text-muted-foreground">
+            <tr>
+              <th scope="col" class="pb-2 text-left font-normal">
+                Page load
+              </th>
+              <th scope="col" class="pb-2 font-normal text-brand">
+                Wappy
+              </th>
+              <th scope="col" class="w-[45%] pb-2 font-normal text-[#d6c6ff]">
+                Wappalyzer
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {pageLoads.map(({ page, icon, wappy, wappalyzer }) => (
+              <tr class="border-t border-white/8">
+                <th scope="row" class="py-3 text-left font-normal">
+                  <span class="flex items-center gap-2">
+                    <img
+                      src={icon.src}
+                      alt=""
+                      width="16"
+                      height="16"
+                      loading="lazy"
+                      class="size-4 shrink-0 rounded-[3px]"
+                    />
+                    {page}
+                  </span>
+                </th>
+                <td class="text-brand">{wappy} ms</td>
+                <td>
+                  <UsageBar
+                    value={wappalyzer}
+                    max={200}
+                    unit="ms"
+                    tool="wappalyzer"
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </UsageCard>
+
+      <UsageCard
+        title="Memory"
+        unit="MB"
+        wappy={Math.max(...scans.map((scan) => scan.heapMB))}
+        wappalyzer={wappalyzerHeapMB.end}
+      >
+        <Fragment slot="caption">
+          JS heap in each extension’s worker. Wappy’s is the largest of four
+          scans. Wappalyzer’s grew from {Math.round(wappalyzerHeapMB.start)} to{" "}
+          {Math.round(wappalyzerHeapMB.end)} MB over five page loads.
+        </Fragment>
+        <table class="w-full text-right text-xs tabular-nums sm:text-sm">
+          <caption class="sr-only">Worker JS heap in megabytes</caption>
+          <thead class="text-xs text-muted-foreground">
+            <tr>
+              <th scope="col" class="pb-2 text-left font-normal">
+                After
+              </th>
+              <th scope="col" class="pb-2 text-left font-normal">
+                Extension
+              </th>
+              <th scope="col" class="w-[45%] pb-2 font-normal">
+                Worker heap
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {scans.map(({ site, icon, heapMB }) => (
+              <tr class="border-t border-white/8">
+                <th scope="row" class="py-3 text-left font-normal">
+                  <span class="flex items-center gap-2">
+                    <img
+                      src={icon.src}
+                      alt=""
+                      width="16"
+                      height="16"
+                      loading="lazy"
+                      class="size-4 shrink-0 rounded-[3px]"
+                    />
+                    {site}
+                  </span>
+                </th>
+                <td class="text-left text-brand">Wappy</td>
+                <td>
+                  <UsageBar value={heapMB} max={50} unit="MB" tool="wappy" />
+                </td>
+              </tr>
+            ))}
             <tr class="border-t border-white/8">
               <th scope="row" class="py-3 text-left font-normal">
-                <span class="flex items-center gap-2">
-                  <img
-                    src={icon.src}
-                    alt=""
-                    width="16"
-                    height="16"
-                    loading="lazy"
-                    class="size-4 shrink-0 rounded-[3px]"
-                  />
-                  {page}
-                </span>
+                Five page loads
               </th>
-              <td class="text-brand">{wappy} ms</td>
+              <td class="text-left text-[#d6c6ff]">Wappalyzer</td>
               <td>
-                <div class="flex items-center gap-2 pl-3 sm:pl-6">
-                  <div
-                    class="h-2.5 flex-1 rounded-sm bg-white/5"
-                    aria-hidden="true"
-                  >
-                    <div
-                      class="h-full rounded-sm bg-linear-to-r from-[#7564ac] to-[#c7afff]"
-                      style={{ width: `${(wappalyzer / 200) * 100}%` }}
-                    ></div>
-                  </div>
-                  <span class="w-14 text-[#e6deff]">
-                    {Math.round(wappalyzer)} ms
-                  </span>
-                </div>
+                <UsageBar
+                  value={wappalyzerHeapMB.end}
+                  max={50}
+                  unit="MB"
+                  tool="wappalyzer"
+                />
               </td>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <p class="border-t border-white/10 pt-5 text-sm leading-relaxed text-muted-foreground lg:col-span-2 lg:-mt-8">
-        <strong class="font-medium text-brand">After a click,</strong> Wappy’s
-        worker used {range(scans.map((scan) => scan.workerMs))} ms of CPU time
-        and {range(scans.map((scan) => scan.heapMB))} MB of heap per scan across
-        the four sites below.
-      </p>
-    </article>
+          </tbody>
+        </table>
+      </UsageCard>
+    </div>
 
     <article
       data-reveal
