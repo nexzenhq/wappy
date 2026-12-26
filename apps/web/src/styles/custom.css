@@ -25,6 +25,7 @@
 
 body:has(.home) {
   isolation: isolate;
+  --blur-height: clamp(104px, 16svh, 164px);
 }
 
 .home {
@@ -113,6 +114,24 @@ body:has(.home) {
     inset 0 1px 0 #ffffff66;
 }
 
+/* In flow, the strip reserves enough space to uncover the entire window before it scrolls away. */
+.hero-strip {
+  margin-top: auto;
+}
+
+.hero-strip,
+.hero-blur {
+  height: var(--blur-height);
+}
+
+.hero-blur {
+  transition: height 400ms ease;
+}
+
+.hero-blur[data-past-hero] {
+  height: calc(var(--blur-height) * 0.45);
+}
+
 @media (width < 48rem) {
   .hero-glow {
     --horizon: 72%;
@@ -122,6 +141,9 @@ body:has(.home) {
   }
   .hero h1 {
     font-size: clamp(48px, 14vw, 76px);
+  }
+  body:has(.home) {
+    --blur-height: 94px;
   }
 }
 

@@ -69,13 +69,13 @@ import brands from "~/lib/data/brands.json";
     </div>
   </div>
 
-  <div class="hero-strip mt-10 md:mt-14">
+  <div class="hero-strip pointer-events-none sticky bottom-0 z-20">
     <ul
       aria-label="Works in"
-      class="mx-auto grid max-w-3xl grid-cols-5 gap-x-1 px-2 md:flex md:items-center md:justify-between md:px-6"
+      class="absolute inset-x-0 bottom-5 mx-auto grid max-w-3xl grid-cols-5 gap-x-1 px-2 md:bottom-6 md:flex md:items-center md:justify-between md:px-6"
     >
       {brands.map((brand) => (
-        <li class="flex items-center justify-center gap-1 text-[11px] font-medium tracking-tight whitespace-nowrap text-white/75 sm:gap-1.5 sm:text-xs md:text-[15px]">
+        <li class="flex items-center justify-center gap-1 text-[11px] font-medium tracking-tight whitespace-nowrap text-white/90 sm:gap-1.5 sm:text-xs md:text-[15px]">
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
@@ -89,3 +89,47 @@ import brands from "~/lib/data/brands.json";
     </ul>
   </div>
 </section>
+
+<div
+  class="hero-blur pointer-events-none fixed inset-x-0 bottom-0 z-10"
+  aria-hidden="true"
+  data-hero-blur
+>
+  {[2, 5, 12, 24].map((radius, index) => (
+    <div
+      class="absolute inset-0"
+      style={{
+        backdropFilter: `blur(${radius}px)`,
+        maskImage: `linear-gradient(transparent ${index * 16}%, black ${index * 16 + 32}%)`,
+      }}
+    ></div>
+  ))}
+</div>
+
+<script>
+  // Shrinks the bottom blur once the hero strip scrolls clear of it, and restores it on the way back.
+  const watchBlur = () => {
+    const strip = document.querySelector<HTMLElement>(".hero-strip");
+    const blur = document.querySelector<HTMLElement>("[data-hero-blur]");
+    if (!strip || !blur) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const rootBottom = entry.rootBounds?.bottom ?? innerHeight;
+        blur.toggleAttribute(
+          "data-past-hero",
+          entry.boundingClientRect.bottom <= rootBottom + 1,
+        );
+      },
+      { rootMargin: `0px 0px -${strip.offsetHeight}px 0px`, threshold: [0, 1] },
+    );
+    observer.observe(strip);
+    document.addEventListener(
+      "astro:before-swap",
+      () => observer.disconnect(),
+      {
+        once: true,
+      },
+    );
+  };
+  document.addEventListener("astro:page-load", watchBlur);
+</script>
