@@ -25,6 +25,7 @@ The rest of this document is meant to help you navigate the codebase and make ch
 - Before handing back or pushing, run `bun run verify` from the repo root (runs `check`, `lint`, `format:check`, and `test` for every app). Also run `bun run build && bun run size` when changing the extension's entrypoints, `wxt.config.ts`, dependencies, or assets.
 - Add tests to `apps/extension/tests/` only for real user-facing behavior or non-trivial regressions. Skip smoke tests and standalone test files for tiny fixes.
 - For extension UI changes, load `apps/extension/.output/chrome-mv3` in Chrome and walk the changed flow before calling it done. Use WXT's throwaway profile for this instead of Playwright or Puppeteer.
+- When touching browser APIs or the manifest, also run `bun run build:firefox` , then lint it with `cd apps/extension && bunx web-ext lint -s .output/firefox-mv3`. The Firefox build is MV3 and needs Firefox 140+.
 - For website changes, start `bun run dev:web --background`, then `bun run shot /route` and read the screenshots in `apps/web/.shots/` before handing back. If a dev server already answers on `localhost:4321`, use it and leave it running. Only stop a server you started.
 
 ## Pull requests

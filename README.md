@@ -18,8 +18,10 @@ A Bun workspaces monorepo: `apps/extension` is the extension (WXT + Preact), `ap
 bun install
 bun run dev        # extension: WXT dev build with a throwaway Chrome profile
 bun run dev:web    # website on localhost:4321
+bun run dev:firefox  # extension in a throwaway Firefox profile (Firefox 140+)
 bun run verify     # types, lint, format, tests for every app
 bun run build && bun run size
+bun run build:firefox  # Firefox build in apps/extension/.output/firefox-mv3
 bun run tech-data  # rebuild apps/extension/public/tech from the pinned dataset commit
 ```
 
