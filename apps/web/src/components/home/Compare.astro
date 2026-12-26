@@ -12,6 +12,27 @@ const pageCpu = pageLoads.map(({ wappalyzer }) => wappalyzer);
 const average = Math.round(
   pageCpu.reduce((sum, ms) => sum + ms, 0) / pageCpu.length,
 );
+const scanHeap = scans.map(({ heapMB }) => heapMB);
+const memory = [
+  {
+    name: "Wappy, while scanning",
+    tool: "wappy",
+    color: "text-brand",
+    readings: [
+      { label: "Smallest scan", value: Math.min(...scanHeap) },
+      { label: "Largest scan", value: Math.max(...scanHeap) },
+    ],
+  },
+  {
+    name: "Wappalyzer, while browsing",
+    tool: "wappalyzer",
+    color: "text-[#d6c6ff]",
+    readings: [
+      { label: "At the start", value: wappalyzerHeapMB.start },
+      { label: "After 5 pages", value: wappalyzerHeapMB.end },
+    ],
+  },
+] as const;
 ---
 
 <section
@@ -86,66 +107,40 @@ const average = Math.round(
       <UsageCard
         title="Memory"
         unit="MB"
-        wappy={Math.max(...scans.map((scan) => scan.heapMB))}
+        wappy={Math.max(...scanHeap)}
         wappalyzer={wappalyzerHeapMB.end}
       >
         <Fragment slot="caption">
-          JS heap in each extension’s worker. Wappy’s is the largest of four
-          scans. Wappalyzer’s grew from {Math.round(wappalyzerHeapMB.start)} to{" "}
-          {Math.round(wappalyzerHeapMB.end)} MB over five page loads.
+          Wappy at its largest scan, Wappalyzer after five page loads. Measured
+          as JS heap in each extension’s background worker.
         </Fragment>
         <table class="w-full text-right text-xs tabular-nums sm:text-sm">
-          <caption class="sr-only">Worker JS heap in megabytes</caption>
-          <thead class="text-xs text-muted-foreground">
-            <tr>
-              <th scope="col" class="pb-2 text-left font-normal">
-                After
-              </th>
-              <th scope="col" class="pb-2 text-left font-normal">
-                Extension
-              </th>
-              <th scope="col" class="w-[45%] pb-2 font-normal">
-                Worker heap
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {scans.map(({ site, icon, heapMB }) => (
-              <tr class="border-t border-white/8">
-                <th scope="row" class="py-3 text-left font-normal">
-                  <span class="flex items-center gap-2">
-                    <img
-                      src={icon.src}
-                      alt=""
-                      width="16"
-                      height="16"
-                      loading="lazy"
-                      class="size-4 shrink-0 rounded-[3px]"
-                    />
-                    {site}
-                  </span>
+          <caption class="sr-only">
+            Background worker memory in megabytes
+          </caption>
+          {memory.map(({ name, tool, color, readings }) => (
+            <tbody class="not-first-of-type:before:block not-first-of-type:before:h-4">
+              <tr>
+                <th
+                  scope="rowgroup"
+                  colspan="2"
+                  class:list={["pb-2 text-left text-xs font-normal", color]}
+                >
+                  {name}
                 </th>
-                <td class="text-left text-brand">Wappy</td>
-                <td>
-                  <UsageBar value={heapMB} max={50} unit="MB" tool="wappy" />
-                </td>
               </tr>
-            ))}
-            <tr class="border-t border-white/8">
-              <th scope="row" class="py-3 text-left font-normal">
-                Five page loads
-              </th>
-              <td class="text-left text-[#d6c6ff]">Wappalyzer</td>
-              <td>
-                <UsageBar
-                  value={wappalyzerHeapMB.end}
-                  max={50}
-                  unit="MB"
-                  tool="wappalyzer"
-                />
-              </td>
-            </tr>
-          </tbody>
+              {readings.map(({ label, value }) => (
+                <tr class="border-t border-white/8">
+                  <th scope="row" class="py-3 text-left font-normal">
+                    {label}
+                  </th>
+                  <td class="w-[60%]">
+                    <UsageBar value={value} max={50} unit="MB" tool={tool} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
         </table>
       </UsageCard>
     </div>
