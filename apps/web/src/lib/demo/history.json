@@ -1,0 +1,957 @@
+{
+  "exportedAt": "2026-12-30T12:27:13.145Z",
+  "count": 3,
+  "pages": [
+    {
+      "url": "https://a.example.com/",
+      "analyzedAt": "2026-12-30T12:27:13.145Z",
+      "techs": [
+        {
+          "name": "Next.js",
+          "version": "15.1.0",
+          "confidence": 100,
+          "categories": [
+            "JavaScript frameworks",
+            "Web frameworks",
+            "Web servers",
+            "Static site generator"
+          ],
+          "description": "Next.js is a React framework for developing single page Javascript applications.",
+          "website": "https://nextjs.org",
+          "evidence": [
+            "header x-powered-by",
+            "window.__NEXT_DATA__",
+            "window.next.version"
+          ],
+          "impliedBy": [],
+          "implies": ["React", "Webpack"]
+        },
+        {
+          "name": "Sentry",
+          "version": "8.30.0",
+          "confidence": 100,
+          "categories": ["Issue trackers"],
+          "description": "Sentry is an open-source platform for workflow productivity, aggregating errors from across the stack in real time.",
+          "website": "https://sentry.io/",
+          "evidence": [
+            "script browser.sentry-cdn.com/8.30.0/bundle.min.js",
+            "window.Sentry.SDK_VERSION"
+          ],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Intercom",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Live chat", "CRM"],
+          "description": "Intercom is an American software company that produces a messaging platform which allows businesses to communicate with prospective and existing customers within their app, on their website, through social media, or via email.",
+          "website": "https://www.intercom.com",
+          "evidence": ["window.Intercom"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Tailwind CSS",
+          "version": "",
+          "confidence": 100,
+          "categories": ["UI frameworks"],
+          "description": "Tailwind is a utility-first CSS framework for rapidly building custom user interfaces.",
+          "website": "https://tailwindcss.com/",
+          "evidence": ["CSS"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "React",
+          "version": "19.0.0",
+          "confidence": 100,
+          "categories": ["JavaScript frameworks"],
+          "description": "React is an open-source JavaScript library for building user interfaces or UI components.",
+          "website": "https://reactjs.org",
+          "evidence": ["window.React.version"],
+          "impliedBy": ["Next.js"],
+          "implies": []
+        },
+        {
+          "name": "Stripe",
+          "version": "3",
+          "confidence": 100,
+          "categories": ["Payment processors"],
+          "description": "Stripe offers online payment processing for internet businesses as well as fraud prevention, invoicing and subscription management.",
+          "website": "https://stripe.com",
+          "evidence": ["script js.stripe.com/v3/", "window.Stripe.version"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Vercel",
+          "version": "",
+          "confidence": 100,
+          "categories": ["PaaS"],
+          "description": "Vercel is a cloud platform for static frontends and serverless functions.",
+          "website": "https://vercel.com",
+          "evidence": ["header server", "header x-vercel-id"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Google Analytics",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Analytics"],
+          "description": "Google Analytics is a free web analytics service that tracks and reports website traffic.",
+          "website": "https://google.com/analytics",
+          "evidence": ["script www.googletagmanager.com/gtag/js"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Google Tag Manager",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Tag managers"],
+          "description": "Google Tag Manager is a tag management system (TMS) that allows you to quickly and easily update measurement codes and related code fragments collectively known as tags on your website or mobile app.",
+          "website": "https://www.google.com/tagmanager",
+          "evidence": ["script www.googletagmanager.com/gtag/js"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "HSTS",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Security"],
+          "description": "HTTP Strict Transport Security (HSTS) informs browsers that the site should only be accessed using HTTPS.",
+          "website": "https://www.rfc-editor.org/rfc/rfc6797#section-6.1",
+          "evidence": ["header Strict-Transport-Security"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Klaviyo",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Marketing automation"],
+          "description": "Klaviyo is an email marketing platform for online businesses.",
+          "website": "https://www.klaviyo.com/",
+          "evidence": ["script static.klaviyo.com/onsite/js/klaviyo.js"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Vercel Analytics",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Analytics"],
+          "description": "",
+          "website": "https://vercel.com/analytics",
+          "evidence": [
+            "script shop.example.com/_vercel/insights/script.js",
+            "window.va"
+          ],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Webpack",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Miscellaneous"],
+          "description": "Webpack is an open-source JavaScript module bundler.",
+          "website": "https://webpack.js.org/",
+          "evidence": [],
+          "impliedBy": ["Next.js"],
+          "implies": []
+        }
+      ],
+      "security": {
+        "grade": "B",
+        "checks": [
+          {
+            "label": "HTTPS",
+            "status": "pass",
+            "detail": "Encrypted"
+          },
+          {
+            "label": "HSTS",
+            "status": "pass",
+            "detail": "Preloaded"
+          },
+          {
+            "label": "Content-Security-Policy",
+            "status": "fail",
+            "detail": "Missing"
+          },
+          {
+            "label": "Clickjacking",
+            "status": "pass",
+            "detail": "X-Frame-Options DENY"
+          },
+          {
+            "label": "X-Content-Type-Options",
+            "status": "pass",
+            "detail": "nosniff"
+          },
+          {
+            "label": "Referrer-Policy",
+            "status": "pass",
+            "detail": "strict-origin-when-cross-origin"
+          },
+          {
+            "label": "Permissions-Policy",
+            "status": "warn",
+            "detail": "Missing"
+          }
+        ],
+        "leaks": [
+          {
+            "header": "x-powered-by",
+            "value": "Next.js"
+          }
+        ]
+      },
+      "domains": {
+        "firstParty": {
+          "domain": "example.com",
+          "hosts": ["shop.example.com"],
+          "requests": 5,
+          "bytes": 111900,
+          "types": {
+            "CSS": 1,
+            "JS": 3,
+            "XHR": 1
+          },
+          "techs": ["Vercel Analytics"]
+        },
+        "thirdParties": [
+          {
+            "domain": "example-cdn.com",
+            "hosts": ["images.example-cdn.com"],
+            "requests": 2,
+            "bytes": 212000,
+            "types": {
+              "Img": 2
+            },
+            "techs": []
+          },
+          {
+            "domain": "google-analytics.com",
+            "hosts": ["www.google-analytics.com"],
+            "requests": 1,
+            "bytes": 0,
+            "types": {
+              "XHR": 1
+            },
+            "techs": []
+          },
+          {
+            "domain": "googletagmanager.com",
+            "hosts": ["www.googletagmanager.com"],
+            "requests": 1,
+            "bytes": 103000,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Google Analytics", "Google Tag Manager"]
+          },
+          {
+            "domain": "gstatic.com",
+            "hosts": ["fonts.gstatic.com"],
+            "requests": 1,
+            "bytes": 48200,
+            "types": {
+              "CSS": 1
+            },
+            "techs": []
+          },
+          {
+            "domain": "intercom.io",
+            "hosts": ["widget.intercom.io"],
+            "requests": 1,
+            "bytes": 22000,
+            "types": {
+              "JS": 1
+            },
+            "techs": []
+          },
+          {
+            "domain": "klaviyo.com",
+            "hosts": ["static.klaviyo.com"],
+            "requests": 1,
+            "bytes": 36500,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Klaviyo"]
+          },
+          {
+            "domain": "sentry-cdn.com",
+            "hosts": ["browser.sentry-cdn.com"],
+            "requests": 1,
+            "bytes": 0,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Sentry"]
+          },
+          {
+            "domain": "stripe.com",
+            "hosts": ["js.stripe.com"],
+            "requests": 1,
+            "bytes": 141000,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Stripe"]
+          },
+          {
+            "domain": "stripe.network",
+            "hosts": ["m.stripe.network"],
+            "requests": 1,
+            "bytes": 3100,
+            "types": {
+              "Frame": 1
+            },
+            "techs": []
+          }
+        ]
+      },
+      "headersRead": true
+    },
+    {
+      "url": "https://b.example.com/x",
+      "analyzedAt": "2026-12-30T12:26:13.145Z",
+      "techs": [
+        {
+          "name": "Next.js",
+          "version": "15.1.0",
+          "confidence": 100,
+          "categories": [
+            "JavaScript frameworks",
+            "Web frameworks",
+            "Web servers",
+            "Static site generator"
+          ],
+          "description": "Next.js is a React framework for developing single page Javascript applications.",
+          "website": "https://nextjs.org",
+          "evidence": [
+            "header x-powered-by",
+            "window.__NEXT_DATA__",
+            "window.next.version"
+          ],
+          "impliedBy": [],
+          "implies": ["React", "Webpack"]
+        },
+        {
+          "name": "Sentry",
+          "version": "8.30.0",
+          "confidence": 100,
+          "categories": ["Issue trackers"],
+          "description": "Sentry is an open-source platform for workflow productivity, aggregating errors from across the stack in real time.",
+          "website": "https://sentry.io/",
+          "evidence": [
+            "script browser.sentry-cdn.com/8.30.0/bundle.min.js",
+            "window.Sentry.SDK_VERSION"
+          ],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Intercom",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Live chat", "CRM"],
+          "description": "Intercom is an American software company that produces a messaging platform which allows businesses to communicate with prospective and existing customers within their app, on their website, through social media, or via email.",
+          "website": "https://www.intercom.com",
+          "evidence": ["window.Intercom"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Tailwind CSS",
+          "version": "",
+          "confidence": 100,
+          "categories": ["UI frameworks"],
+          "description": "Tailwind is a utility-first CSS framework for rapidly building custom user interfaces.",
+          "website": "https://tailwindcss.com/",
+          "evidence": ["CSS"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "React",
+          "version": "19.0.0",
+          "confidence": 100,
+          "categories": ["JavaScript frameworks"],
+          "description": "React is an open-source JavaScript library for building user interfaces or UI components.",
+          "website": "https://reactjs.org",
+          "evidence": ["window.React.version"],
+          "impliedBy": ["Next.js"],
+          "implies": []
+        },
+        {
+          "name": "Stripe",
+          "version": "3",
+          "confidence": 100,
+          "categories": ["Payment processors"],
+          "description": "Stripe offers online payment processing for internet businesses as well as fraud prevention, invoicing and subscription management.",
+          "website": "https://stripe.com",
+          "evidence": ["script js.stripe.com/v3/", "window.Stripe.version"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Vercel",
+          "version": "",
+          "confidence": 100,
+          "categories": ["PaaS"],
+          "description": "Vercel is a cloud platform for static frontends and serverless functions.",
+          "website": "https://vercel.com",
+          "evidence": ["header server", "header x-vercel-id"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Google Analytics",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Analytics"],
+          "description": "Google Analytics is a free web analytics service that tracks and reports website traffic.",
+          "website": "https://google.com/analytics",
+          "evidence": ["script www.googletagmanager.com/gtag/js"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Google Tag Manager",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Tag managers"],
+          "description": "Google Tag Manager is a tag management system (TMS) that allows you to quickly and easily update measurement codes and related code fragments collectively known as tags on your website or mobile app.",
+          "website": "https://www.google.com/tagmanager",
+          "evidence": ["script www.googletagmanager.com/gtag/js"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "HSTS",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Security"],
+          "description": "HTTP Strict Transport Security (HSTS) informs browsers that the site should only be accessed using HTTPS.",
+          "website": "https://www.rfc-editor.org/rfc/rfc6797#section-6.1",
+          "evidence": ["header Strict-Transport-Security"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Klaviyo",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Marketing automation"],
+          "description": "Klaviyo is an email marketing platform for online businesses.",
+          "website": "https://www.klaviyo.com/",
+          "evidence": ["script static.klaviyo.com/onsite/js/klaviyo.js"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Vercel Analytics",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Analytics"],
+          "description": "",
+          "website": "https://vercel.com/analytics",
+          "evidence": [
+            "script shop.example.com/_vercel/insights/script.js",
+            "window.va"
+          ],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Webpack",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Miscellaneous"],
+          "description": "Webpack is an open-source JavaScript module bundler.",
+          "website": "https://webpack.js.org/",
+          "evidence": [],
+          "impliedBy": ["Next.js"],
+          "implies": []
+        }
+      ],
+      "security": {
+        "grade": "B",
+        "checks": [
+          {
+            "label": "HTTPS",
+            "status": "pass",
+            "detail": "Encrypted"
+          },
+          {
+            "label": "HSTS",
+            "status": "pass",
+            "detail": "Preloaded"
+          },
+          {
+            "label": "Content-Security-Policy",
+            "status": "fail",
+            "detail": "Missing"
+          },
+          {
+            "label": "Clickjacking",
+            "status": "pass",
+            "detail": "X-Frame-Options DENY"
+          },
+          {
+            "label": "X-Content-Type-Options",
+            "status": "pass",
+            "detail": "nosniff"
+          },
+          {
+            "label": "Referrer-Policy",
+            "status": "pass",
+            "detail": "strict-origin-when-cross-origin"
+          },
+          {
+            "label": "Permissions-Policy",
+            "status": "warn",
+            "detail": "Missing"
+          }
+        ],
+        "leaks": [
+          {
+            "header": "x-powered-by",
+            "value": "Next.js"
+          }
+        ]
+      },
+      "domains": {
+        "firstParty": {
+          "domain": "example.com",
+          "hosts": ["shop.example.com"],
+          "requests": 5,
+          "bytes": 111900,
+          "types": {
+            "CSS": 1,
+            "JS": 3,
+            "XHR": 1
+          },
+          "techs": ["Vercel Analytics"]
+        },
+        "thirdParties": [
+          {
+            "domain": "example-cdn.com",
+            "hosts": ["images.example-cdn.com"],
+            "requests": 2,
+            "bytes": 212000,
+            "types": {
+              "Img": 2
+            },
+            "techs": []
+          },
+          {
+            "domain": "google-analytics.com",
+            "hosts": ["www.google-analytics.com"],
+            "requests": 1,
+            "bytes": 0,
+            "types": {
+              "XHR": 1
+            },
+            "techs": []
+          },
+          {
+            "domain": "googletagmanager.com",
+            "hosts": ["www.googletagmanager.com"],
+            "requests": 1,
+            "bytes": 103000,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Google Analytics", "Google Tag Manager"]
+          },
+          {
+            "domain": "gstatic.com",
+            "hosts": ["fonts.gstatic.com"],
+            "requests": 1,
+            "bytes": 48200,
+            "types": {
+              "CSS": 1
+            },
+            "techs": []
+          },
+          {
+            "domain": "intercom.io",
+            "hosts": ["widget.intercom.io"],
+            "requests": 1,
+            "bytes": 22000,
+            "types": {
+              "JS": 1
+            },
+            "techs": []
+          },
+          {
+            "domain": "klaviyo.com",
+            "hosts": ["static.klaviyo.com"],
+            "requests": 1,
+            "bytes": 36500,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Klaviyo"]
+          },
+          {
+            "domain": "sentry-cdn.com",
+            "hosts": ["browser.sentry-cdn.com"],
+            "requests": 1,
+            "bytes": 0,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Sentry"]
+          },
+          {
+            "domain": "stripe.com",
+            "hosts": ["js.stripe.com"],
+            "requests": 1,
+            "bytes": 141000,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Stripe"]
+          },
+          {
+            "domain": "stripe.network",
+            "hosts": ["m.stripe.network"],
+            "requests": 1,
+            "bytes": 3100,
+            "types": {
+              "Frame": 1
+            },
+            "techs": []
+          }
+        ]
+      },
+      "headersRead": true
+    },
+    {
+      "url": "https://c.example.com/",
+      "analyzedAt": "2026-12-30T12:25:13.145Z",
+      "techs": [
+        {
+          "name": "Next.js",
+          "version": "15.1.0",
+          "confidence": 100,
+          "categories": [
+            "JavaScript frameworks",
+            "Web frameworks",
+            "Web servers",
+            "Static site generator"
+          ],
+          "description": "Next.js is a React framework for developing single page Javascript applications.",
+          "website": "https://nextjs.org",
+          "evidence": [
+            "header x-powered-by",
+            "window.__NEXT_DATA__",
+            "window.next.version"
+          ],
+          "impliedBy": [],
+          "implies": ["React", "Webpack"]
+        },
+        {
+          "name": "Sentry",
+          "version": "8.30.0",
+          "confidence": 100,
+          "categories": ["Issue trackers"],
+          "description": "Sentry is an open-source platform for workflow productivity, aggregating errors from across the stack in real time.",
+          "website": "https://sentry.io/",
+          "evidence": [
+            "script browser.sentry-cdn.com/8.30.0/bundle.min.js",
+            "window.Sentry.SDK_VERSION"
+          ],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Intercom",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Live chat", "CRM"],
+          "description": "Intercom is an American software company that produces a messaging platform which allows businesses to communicate with prospective and existing customers within their app, on their website, through social media, or via email.",
+          "website": "https://www.intercom.com",
+          "evidence": ["window.Intercom"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Tailwind CSS",
+          "version": "",
+          "confidence": 100,
+          "categories": ["UI frameworks"],
+          "description": "Tailwind is a utility-first CSS framework for rapidly building custom user interfaces.",
+          "website": "https://tailwindcss.com/",
+          "evidence": ["CSS"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "React",
+          "version": "19.0.0",
+          "confidence": 100,
+          "categories": ["JavaScript frameworks"],
+          "description": "React is an open-source JavaScript library for building user interfaces or UI components.",
+          "website": "https://reactjs.org",
+          "evidence": ["window.React.version"],
+          "impliedBy": ["Next.js"],
+          "implies": []
+        },
+        {
+          "name": "Stripe",
+          "version": "3",
+          "confidence": 100,
+          "categories": ["Payment processors"],
+          "description": "Stripe offers online payment processing for internet businesses as well as fraud prevention, invoicing and subscription management.",
+          "website": "https://stripe.com",
+          "evidence": ["script js.stripe.com/v3/", "window.Stripe.version"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Vercel",
+          "version": "",
+          "confidence": 100,
+          "categories": ["PaaS"],
+          "description": "Vercel is a cloud platform for static frontends and serverless functions.",
+          "website": "https://vercel.com",
+          "evidence": ["header server", "header x-vercel-id"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Google Analytics",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Analytics"],
+          "description": "Google Analytics is a free web analytics service that tracks and reports website traffic.",
+          "website": "https://google.com/analytics",
+          "evidence": ["script www.googletagmanager.com/gtag/js"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Google Tag Manager",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Tag managers"],
+          "description": "Google Tag Manager is a tag management system (TMS) that allows you to quickly and easily update measurement codes and related code fragments collectively known as tags on your website or mobile app.",
+          "website": "https://www.google.com/tagmanager",
+          "evidence": ["script www.googletagmanager.com/gtag/js"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "HSTS",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Security"],
+          "description": "HTTP Strict Transport Security (HSTS) informs browsers that the site should only be accessed using HTTPS.",
+          "website": "https://www.rfc-editor.org/rfc/rfc6797#section-6.1",
+          "evidence": ["header Strict-Transport-Security"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Klaviyo",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Marketing automation"],
+          "description": "Klaviyo is an email marketing platform for online businesses.",
+          "website": "https://www.klaviyo.com/",
+          "evidence": ["script static.klaviyo.com/onsite/js/klaviyo.js"],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Vercel Analytics",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Analytics"],
+          "description": "",
+          "website": "https://vercel.com/analytics",
+          "evidence": [
+            "script shop.example.com/_vercel/insights/script.js",
+            "window.va"
+          ],
+          "impliedBy": [],
+          "implies": []
+        },
+        {
+          "name": "Webpack",
+          "version": "",
+          "confidence": 100,
+          "categories": ["Miscellaneous"],
+          "description": "Webpack is an open-source JavaScript module bundler.",
+          "website": "https://webpack.js.org/",
+          "evidence": [],
+          "impliedBy": ["Next.js"],
+          "implies": []
+        }
+      ],
+      "security": {
+        "grade": "B",
+        "checks": [
+          {
+            "label": "HTTPS",
+            "status": "pass",
+            "detail": "Encrypted"
+          },
+          {
+            "label": "HSTS",
+            "status": "pass",
+            "detail": "Preloaded"
+          },
+          {
+            "label": "Content-Security-Policy",
+            "status": "fail",
+            "detail": "Missing"
+          },
+          {
+            "label": "Clickjacking",
+            "status": "pass",
+            "detail": "X-Frame-Options DENY"
+          },
+          {
+            "label": "X-Content-Type-Options",
+            "status": "pass",
+            "detail": "nosniff"
+          },
+          {
+            "label": "Referrer-Policy",
+            "status": "pass",
+            "detail": "strict-origin-when-cross-origin"
+          },
+          {
+            "label": "Permissions-Policy",
+            "status": "warn",
+            "detail": "Missing"
+          }
+        ],
+        "leaks": [
+          {
+            "header": "x-powered-by",
+            "value": "Next.js"
+          }
+        ]
+      },
+      "domains": {
+        "firstParty": {
+          "domain": "example.com",
+          "hosts": ["shop.example.com"],
+          "requests": 5,
+          "bytes": 111900,
+          "types": {
+            "CSS": 1,
+            "JS": 3,
+            "XHR": 1
+          },
+          "techs": ["Vercel Analytics"]
+        },
+        "thirdParties": [
+          {
+            "domain": "example-cdn.com",
+            "hosts": ["images.example-cdn.com"],
+            "requests": 2,
+            "bytes": 212000,
+            "types": {
+              "Img": 2
+            },
+            "techs": []
+          },
+          {
+            "domain": "google-analytics.com",
+            "hosts": ["www.google-analytics.com"],
+            "requests": 1,
+            "bytes": 0,
+            "types": {
+              "XHR": 1
+            },
+            "techs": []
+          },
+          {
+            "domain": "googletagmanager.com",
+            "hosts": ["www.googletagmanager.com"],
+            "requests": 1,
+            "bytes": 103000,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Google Analytics", "Google Tag Manager"]
+          },
+          {
+            "domain": "gstatic.com",
+            "hosts": ["fonts.gstatic.com"],
+            "requests": 1,
+            "bytes": 48200,
+            "types": {
+              "CSS": 1
+            },
+            "techs": []
+          },
+          {
+            "domain": "intercom.io",
+            "hosts": ["widget.intercom.io"],
+            "requests": 1,
+            "bytes": 22000,
+            "types": {
+              "JS": 1
+            },
+            "techs": []
+          },
+          {
+            "domain": "klaviyo.com",
+            "hosts": ["static.klaviyo.com"],
+            "requests": 1,
+            "bytes": 36500,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Klaviyo"]
+          },
+          {
+            "domain": "sentry-cdn.com",
+            "hosts": ["browser.sentry-cdn.com"],
+            "requests": 1,
+            "bytes": 0,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Sentry"]
+          },
+          {
+            "domain": "stripe.com",
+            "hosts": ["js.stripe.com"],
+            "requests": 1,
+            "bytes": 141000,
+            "types": {
+              "JS": 1
+            },
+            "techs": ["Stripe"]
+          },
+          {
+            "domain": "stripe.network",
+            "hosts": ["m.stripe.network"],
+            "requests": 1,
+            "bytes": 3100,
+            "types": {
+              "Frame": 1
+            },
+            "techs": []
+          }
+        ]
+      },
+      "headersRead": true
+    }
+  ]
+}

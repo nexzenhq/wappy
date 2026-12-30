@@ -1,15 +1,18 @@
-// Serves the tech icons the popup demo and the comparison show, at the same
+// Serves the tech icons the popup and History demos and the comparison show, at the same
 // /tech/icons/ path the extension uses. Only those are built, not all 27 MB.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { APIRoute, GetStaticPaths } from "astro";
 import { compareIcons } from "~/lib/data/techIcons";
+import { demoHistory } from "~/lib/demo/history";
 import { demoReport } from "~/lib/demo/report";
 
 export const getStaticPaths = (() =>
   [
     ...new Set([
-      ...demoReport.techs.map((tech) => tech.icon).filter(Boolean),
+      ...[demoReport, ...demoHistory]
+        .flatMap((report) => report.techs.map((tech) => tech.icon))
+        .filter(Boolean),
       ...compareIcons,
     ]),
   ].map((icon) => ({ params: { icon } }))) satisfies GetStaticPaths;

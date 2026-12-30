@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { ExternalIcon } from "@/components/icons";
 import { Card, Chip, cn, SectionLabel } from "@/components/ui";
 import type { DetectedTech } from "@/lib/detect/tech-detect";
+import { morph } from "@/lib/morph";
 import { placeCard } from "@/lib/place-card";
 
 type Group = { label: string; techs: DetectedTech[] };
@@ -238,22 +239,6 @@ const nameRow = (row: HTMLElement | null | undefined, named: boolean) => {
   row.style.viewTransitionName = named ? "tech-card" : "";
   const icon = row.querySelector<HTMLElement>("[data-icon]");
   if (icon) icon.style.viewTransitionName = named ? "tech-icon" : "";
-};
-
-/** Runs `update` in a view transition when the browser and user allow it. */
-const morph = (update: () => void): Promise<void> => {
-  if (
-    !document.startViewTransition ||
-    matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    update();
-    return Promise.resolve();
-  }
-  // Preact renders on a microtask; the timeout lets it commit first.
-  return document.startViewTransition(async () => {
-    update();
-    await new Promise((resolve) => setTimeout(resolve));
-  }).finished;
 };
 
 export const StackView = ({ techs }: { techs: DetectedTech[] }) => {

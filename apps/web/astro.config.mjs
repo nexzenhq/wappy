@@ -7,10 +7,12 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://wappy.nexzen.sh",
-  // The popup demo is an iframe, not a page to index.
+  // The popup and History demos are iframes, not pages to index.
   integrations: [
     preact({ compat: true }),
-    sitemap({ filter: (url) => new URL(url).pathname !== "/demo" }),
+    sitemap({
+      filter: (url) => !new URL(url).pathname.startsWith("/demo"),
+    }),
   ],
   // Every page keeps one URL with no trailing slash.
   trailingSlash: "never",

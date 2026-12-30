@@ -1,5 +1,4 @@
 import { useState } from "preact/hooks";
-import { browser } from "wxt/browser";
 import { CopyButton } from "@/components/copy-button";
 import { ExternalIcon, SearchIcon, TrashIcon } from "@/components/icons";
 import {
@@ -12,19 +11,23 @@ import {
 import { cn, IconButton } from "@/components/ui";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Switch } from "@/components/ui/switch";
-import {
-  HISTORY_LIMIT,
-  matchesQuery,
-  readAllReports,
-  type HistoryEntry,
-} from "@/lib/history";
-import { historyToJson } from "@/lib/export";
-import type { Message, Report } from "@/lib/messages";
+import { HISTORY_LIMIT, matchesQuery, type HistoryEntry } from "@/lib/history";
+import type { Report } from "@/lib/messages";
 import { formatAge, hostname, pagePath } from "@/lib/url";
 
 export type Selected = { url: string; report: Report | null };
 
-const send = (message: Message) => browser.runtime.sendMessage(message);
+/**
+ * What the page's buttons do. The extension sends them to the worker; the
+ * website's demo applies them to local state.
+ */
+export type HistoryActions = {
+  onSelect: (url: string) => void;
+  onDelete: (url: string) => void;
+  onClear: () => void;
+  onExport: () => void;
+  onKeepForever: (value: boolean) => void;
+};
 
 /** Up to three tech icons, overlapping like an avatar stack. */
 const IconStack = ({ entry }: { entry: HistoryEntry }) => (
@@ -171,41 +174,22 @@ export const History = ({
   entries,
   keepForever,
   selected,
-  onSelect,
+  actions,
 }: {
   entries: HistoryEntry[];
   keepForever: boolean;
-  /** Owned by main.tsx, which re-reads the report on every storage change. */
+  /** Owned by the caller, so a rescan or delete never leaves a stale view. */
   selected: Selected | null;
-  onSelect: (url: string) => void;
+  actions: HistoryActions;
 }) => {
   const [query, setQuery] = useState("");
   const visible = entries.filter((entry) => matchesQuery(entry, query));
   const selectedEntry = entries.find((entry) => entry.url === selected?.url);
 
-  const handleDelete = async (url: string) => {
-    await send({ type: "deleteHistory", url });
-  };
-
-  const handleClear = async () => {
+  const handleClear = () => {
     if (!confirm(`Delete all ${entries.length} pages from history?`)) return;
-    await send({ type: "clearHistory" });
+    actions.onClear();
   };
-
-  // A blob link downloads without the `downloads` permission.
-  const handleExport = async () => {
-    const json = historyToJson(await readAllReports());
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(
-      new Blob([json], { type: "application/json" }),
-    );
-    link.download = `wappy-history-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click();
-    URL.revokeObjectURL(link.href);
-  };
-
-  const handleKeepForever = (value: boolean) =>
-    void send({ type: "setKeepForever", keepForever: value });
 
   return (
     <div className="surface min-h-screen bg-fixed">
@@ -224,13 +208,13 @@ export const History = ({
             <Switch
               aria-label="Keep history forever"
               checked={keepForever}
-              onCheckedChange={handleKeepForever}
+              onCheckedChange={actions.onKeepForever}
             />
           </div>
           <button
             type="button"
             disabled={entries.length === 0}
-            onClick={() => void handleExport()}
+            onClick={actions.onExport}
             className="rounded-full bg-cream/8 px-3 py-1 text-[11.5px] font-semibold text-cream/70 transition hover:bg-cream/12 hover:text-cream disabled:opacity-40"
           >
             Export JSON
@@ -238,7 +222,7 @@ export const History = ({
           <button
             type="button"
             disabled={entries.length === 0}
-            onClick={() => void handleClear()}
+            onClick={handleClear}
             className="rounded-full bg-cream/8 px-3 py-1 text-[11.5px] font-semibold text-cream/70 transition hover:bg-cream/12 hover:text-cream disabled:opacity-40"
           >
             Clear all
@@ -282,7 +266,7 @@ export const History = ({
                       key={entry.url}
                       entry={entry}
                       selected={entry.url === selected?.url}
-                      onSelect={() => onSelect(entry.url)}
+                      onSelect={() => actions.onSelect(entry.url)}
                     />
                   ))}
                 </ul>
@@ -299,7 +283,7 @@ export const History = ({
                 key={selected.url}
                 selected={selected}
                 entry={selectedEntry}
-                onDelete={() => void handleDelete(selected.url)}
+                onDelete={() => actions.onDelete(selected.url)}
               />
             ) : (
               <p className="py-24 text-center text-cream/55">

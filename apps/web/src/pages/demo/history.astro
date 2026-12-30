@@ -1,0 +1,34 @@
+---
+// The History demo the landing page frames in an iframe, like the popup demo.
+import "@/components/ui/theme.css";
+import { HistoryDemo } from "~/components/home/HistoryDemo";
+import { demoHistory } from "~/lib/demo/history";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="robots" content="noindex" />
+    <title>Wappy history demo</title>
+  </head>
+  <body>
+    <HistoryDemo client:load reports={demoHistory} />
+  </body>
+</html>
+<script>
+  import { bridgeFrame } from "~/lib/demo/frame-bridge";
+
+  bridgeFrame();
+</script>
+<style is:global>
+  /* Each list scrolls inside its own ScrollArea; the framed page never should. */
+  html {
+    overflow: hidden;
+  }
+  astro-dev-toolbar {
+    display: none;
+  }
+</style>
