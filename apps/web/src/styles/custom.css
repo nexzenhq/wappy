@@ -98,14 +98,33 @@ body:has(.home) {
 /* The popup demo renders at its real 420px width and scales to fit, so it looks like the extension. */
 .demo-window {
   container-type: inline-size;
-  aspect-ratio: 420 / 580;
+  aspect-ratio: 420 / 584;
 }
 
 .demo-window iframe {
   color-scheme: dark;
   width: 420px;
-  height: 580px;
+  height: 584px;
   transform: scale(tan(atan2(100cqw, 420px)));
+}
+
+/* Lenis turns off iframe clicks while it scrolls. The demos take clicks and
+   hand unused wheel back to the page (lib/demo/frame-bridge.ts). */
+.lenis.lenis-smooth :is(.demo-window, .history-window) iframe {
+  pointer-events: auto;
+}
+
+/* Same trick for History, framed at the width its two columns need. */
+.history-window {
+  container-type: inline-size;
+  aspect-ratio: 1120 / 600;
+}
+
+.history-window iframe {
+  color-scheme: dark;
+  width: 1120px;
+  height: 600px;
+  transform: scale(tan(atan2(100cqw, 1120px)));
 }
 
 .hero-frame {
@@ -224,7 +243,14 @@ body:has(.home) {
   box-shadow: inset 0 1px 0 color-mix(in oklab, white 7%, transparent);
 }
 
-/* Screenshot frames fade out at the bottom instead of ending on a hard edge. */
-.fade-bottom {
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+/* Chip -> card morph in the comparison, timed like the popup's (theme.css). */
+::view-transition-group(tech-card),
+::view-transition-group(tech-icon) {
+  animation-duration: 0.28s;
+  animation-timing-function: cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+::view-transition-old(tech-card),
+::view-transition-new(tech-card) {
+  height: 100%;
+  overflow: clip;
 }

@@ -19,7 +19,16 @@ import { demoReport } from "~/lib/demo/report";
     <PopupDemo client:load report={demoReport} />
   </body>
 </html>
+<script>
+  import { bridgeFrame } from "~/lib/demo/frame-bridge";
+
+  bridgeFrame();
+</script>
 <style is:global>
+  /* The popup scrolls inside its own ScrollArea; the framed page never should. */
+  html {
+    overflow: hidden;
+  }
   main.surface {
     max-width: 100%;
     margin-inline: auto;

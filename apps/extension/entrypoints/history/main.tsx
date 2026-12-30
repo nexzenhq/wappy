@@ -1,15 +1,18 @@
 import { render } from "preact";
 import { browser } from "wxt/browser";
 import "@/components/ui/theme.css";
+import { downloadHistory } from "@/lib/export";
 import {
   INDEX_KEY,
   KEEP_FOREVER_KEY,
   pageKey,
+  readAllReports,
   readIndex,
   readKeepForever,
   readReport,
 } from "@/lib/history";
-import { History } from "./history";
+import type { Message } from "@/lib/messages";
+import { History, type HistoryActions } from "./history";
 
 const root = document.getElementById("app");
 
@@ -38,15 +41,25 @@ const show = async (fallbackToNewest = false) => {
       entries={entries}
       keepForever={keepForever}
       selected={url ? { url, report } : null}
-      onSelect={handleSelect}
+      actions={actions}
     />,
     root,
   );
 };
 
-const handleSelect = (url: string) => {
-  selectedUrl = url;
-  void show();
+const send = (message: Message) => browser.runtime.sendMessage(message);
+
+// The worker does every write; the storage listener below re-renders.
+const actions: HistoryActions = {
+  onSelect: (url) => {
+    selectedUrl = url;
+    void show();
+  },
+  onDelete: (url) => void send({ type: "deleteHistory", url }),
+  onClear: () => void send({ type: "clearHistory" }),
+  onExport: () => void readAllReports().then(downloadHistory),
+  onKeepForever: (keepForever) =>
+    void send({ type: "setKeepForever", keepForever }),
 };
 
 void show(true);

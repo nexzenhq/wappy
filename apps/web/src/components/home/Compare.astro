@@ -1,9 +1,8 @@
 ---
 import UsageBar from "~/components/home/UsageBar.astro";
 import UsageCard from "~/components/home/UsageCard.astro";
-import Img from "~/components/utils/Img.astro";
-import history from "~/assets/compare/history.webp";
 import { pageLoads, scans, wappalyzerHeapMB } from "~/lib/data/compare";
+import { techCard } from "~/lib/data/techCards";
 import { techIconUrl } from "~/lib/data/techIcons";
 
 const range = (values: number[]) =>
@@ -147,7 +146,8 @@ const memory = [
 
     <article
       data-reveal
-      class="surface rounded-4xl border border-white/10 p-6 md:p-10"
+      data-tech-cards
+      class="surface relative rounded-4xl border border-white/10 p-6 md:p-10"
     >
       <h3 class="text-3xl tracking-tight">Same pages, side by side</h3>
       <p class="mt-3 text-sm leading-relaxed text-white/75">
@@ -224,38 +224,136 @@ const memory = [
                   <ul class="flex flex-wrap gap-1.5">
                     {techs.map(({ name, score }) => {
                       const src = techIconUrl(name);
+                      const by =
+                        label === "Only Wappy" ? "Wappy" : "Wappalyzer";
+                      const card = techCard({ site, name, score, by });
+
+                      const icon = (size: string) => (
+                        <span
+                          aria-hidden="true"
+                          data-icon
+                          class:list={[
+                            "flex shrink-0 items-center justify-center rounded-sm bg-white p-px font-bold text-black",
+                            size,
+                          ]}
+                        >
+                          {src ? (
+                            <img
+                              src={src}
+                              alt=""
+                              width="16"
+                              height="16"
+                              loading="lazy"
+                              class="size-full object-contain"
+                            />
+                          ) : (
+                            name.charAt(0)
+                          )}
+                        </span>
+                      );
                       return (
-                        <li class="flex h-6 items-center gap-1.5 rounded-md bg-white/7 pr-2 pl-1 text-xs whitespace-nowrap">
-                          <span
-                            aria-hidden="true"
-                            class="flex size-4.5 shrink-0 items-center justify-center rounded-sm bg-white p-px text-[10px] font-bold text-black"
+                        <li>
+                          <button
+                            type="button"
+                            data-chip={card.id}
+                            data-name={name}
+                            aria-expanded="false"
+                            aria-label={`${name}, ${by} only. Show details`}
+                            class="flex h-6 cursor-pointer items-center gap-1.5 rounded-md bg-white/7 pr-2 pl-1 text-xs whitespace-nowrap transition-[background-color,opacity] hover:bg-white/12 aria-expanded:opacity-40"
                           >
-                            {src ? (
-                              <img
-                                src={src}
-                                alt=""
-                                width="16"
-                                height="16"
-                                loading="lazy"
-                                class="size-full object-contain"
-                              />
-                            ) : (
-                              name.charAt(0)
+                            {icon("size-4.5 text-[10px]")}
+                            {name}
+                            <span
+                              class:list={[
+                                "text-[11px] tabular-nums",
+                                typeof score === "number"
+                                  ? score >= 75
+                                    ? color
+                                    : "text-amber-300"
+                                  : "text-white/55",
+                              ]}
+                            >
+                              {typeof score === "number" ? `${score}%` : score}
+                            </span>
+                          </button>
+                          {/* The script clones this into the one open card. */}
+                          <template id={card.id}>
+                            <div class="flex items-start gap-2.5">
+                              {icon("size-9 rounded-md p-1 text-sm")}
+                              <div class="flex min-w-0 flex-1 flex-col gap-1">
+                                <div class="flex min-w-0 items-center gap-1.5">
+                                  <p class="min-w-0 truncate text-[13px] font-semibold tracking-tight">
+                                    {name}
+                                  </p>
+                                  <span
+                                    class:list={[
+                                      "shrink-0 rounded-full px-1.5 py-px text-[10px] font-semibold",
+                                      card.badge.className,
+                                    ]}
+                                  >
+                                    {card.badge.label}
+                                  </span>
+                                </div>
+                                {card.categories.length > 0 && (
+                                  <p class="text-white/55">
+                                    {card.categories.join(" · ")}
+                                  </p>
+                                )}
+                              </div>
+                              {card.website && (
+                                <a
+                                  href={card.website}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  aria-label={`${name} website`}
+                                  title="Website"
+                                  class="flex size-7 shrink-0 items-center justify-center rounded-md text-white/60 transition hover:bg-white/10 hover:text-white"
+                                >
+                                  <svg
+                                    viewBox="0 0 24 24"
+                                    width="14"
+                                    height="14"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="M14 4h6v6" />
+                                    <path d="M20 4 10 14" />
+                                    <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                                  </svg>
+                                </a>
+                              )}
+                            </div>
+                            {card.description && (
+                              <p class="leading-relaxed text-white/75">
+                                {card.description}
+                              </p>
                             )}
-                          </span>
-                          {name}
-                          <span
-                            class:list={[
-                              "text-[11px] tabular-nums",
-                              typeof score === "number"
-                                ? score >= 75
-                                  ? color
-                                  : "text-amber-300"
-                                : "text-white/55",
-                            ]}
-                          >
-                            {typeof score === "number" ? `${score}%` : score}
-                          </span>
+                            {card.evidence.length > 0 && (
+                              <div class="flex flex-col gap-1">
+                                <span class="text-[10px] font-semibold tracking-wide text-white/45 uppercase">
+                                  Detected via
+                                </span>
+                                <ul class="flex flex-col gap-0.5 font-mono text-[11px] text-white/70">
+                                  {card.evidence.map((line) => (
+                                    <li class="truncate" title={line}>
+                                      {line}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                            {card.impliedBy.length > 0 && (
+                              <p class="text-white/70">
+                                <span class="text-white/45">Implied by </span>
+                                {card.impliedBy.join(", ")}
+                              </p>
+                            )}
+                            <p class="text-white/50">{card.note}</p>
+                          </template>
                         </li>
                       );
                     })}
@@ -283,22 +381,142 @@ const memory = [
     id="history"
     tabindex="-1"
     data-reveal
-    class="mt-20 grid scroll-mt-24 items-center gap-8 md:grid-cols-[2fr_3fr] md:gap-12"
+    class="mt-20 flex scroll-mt-24 flex-col gap-8"
   >
-    <div class="px-2 md:pl-6">
+    <div class="max-w-xl px-2 md:pl-6">
       <h3 class="text-3xl tracking-tight md:text-4xl">Revisit a scan</h3>
       <p class="mt-3 text-sm leading-relaxed text-white/75">
-        Search Wappy’s local history by URL or technology. Reopen a report to
-        check its security header grade (A+ to F), spot headers that reveal
-        server details, or trace technologies to first- and third-party domains.
+        Search local history by URL or technology. Reopen any report for its
+        stack, security headers, and domains.
       </p>
     </div>
-    <div class="fade-bottom rounded-3xl border border-white/15 bg-white/5 p-2">
-      <Img
-        src={history}
-        className="rounded-2xl"
-        alt="Wappy History showing the saved security header checks for linear.app"
-      />
+    <div class="rounded-3xl border border-white/15 bg-white/5 p-2">
+      <div class="history-window relative overflow-clip rounded-2xl">
+        <iframe
+          src="/demo/history"
+          title="Interactive Wappy History with sample scans"
+          loading="lazy"
+          class="absolute top-0 left-0 origin-top-left border-0"
+        ></iframe>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  // Chip -> card morph, like the popup's tech rows. One card is open at a
+  // time; its content is the chip's <template>, rendered at build time.
+  import { morph } from "@/lib/morph";
+  import { placeCard } from "@/lib/place-card";
+
+  const CARD_WIDTH = 300;
+  const CARD_GAP = 6;
+
+  let teardown: (() => void) | undefined;
+
+  /** Gives the chip (or nothing) the names the card uses, so the two morph. */
+  const nameChip = (chip: HTMLElement, named: boolean) => {
+    chip.style.viewTransitionName = named ? "tech-card" : "";
+    const icon = chip.querySelector<HTMLElement>("[data-icon]");
+    if (icon) icon.style.viewTransitionName = named ? "tech-icon" : "";
+  };
+
+  const setup = () => {
+    const host = document.querySelector<HTMLElement>("[data-tech-cards]");
+    if (!host) return;
+    const card = document.createElement("div");
+    card.setAttribute("role", "dialog");
+    card.tabIndex = -1;
+    card.className =
+      "absolute z-20 flex flex-col gap-2.5 rounded-xl bg-[#141518] p-3 text-[11.5px] text-white shadow-xl ring-1 ring-white/12 outline-none";
+    card.style.viewTransitionName = "tech-card";
+    let openChip: HTMLButtonElement | null = null;
+
+    const show = (chip: HTMLButtonElement) => {
+      const template = document.getElementById(chip.dataset.chip ?? "");
+      if (!(template instanceof HTMLTemplateElement)) return;
+      openChip?.setAttribute("aria-expanded", "false");
+      openChip = chip;
+      chip.setAttribute("aria-expanded", "true");
+      card.setAttribute("aria-label", chip.dataset.name ?? "");
+      card.replaceChildren(template.content.cloneNode(true));
+      card.querySelector<HTMLElement>("[data-icon]")!.style.viewTransitionName =
+        "tech-icon";
+      host.append(card);
+      // Measure against the host, then place like the popup does.
+      const hostBox = host.getBoundingClientRect();
+      const chipBox = chip.getBoundingClientRect();
+      const width = Math.min(CARD_WIDTH, host.clientWidth - 16);
+      card.style.width = `${width}px`;
+      card.style.left = `${Math.max(8, Math.min(chipBox.left - hostBox.left, host.clientWidth - width - 8))}px`;
+      card.style.top = `${placeCard({
+        rowTop: chipBox.top - hostBox.top,
+        rowBottom: chipBox.bottom - hostBox.top,
+        cardHeight: card.offsetHeight,
+        containerHeight: host.offsetHeight,
+        gap: CARD_GAP,
+      })}px`;
+      card.focus({ preventScroll: true });
+    };
+
+    const open = (chip: HTMLButtonElement) => {
+      // Switching cards swaps in place; only the first one morphs out of its chip.
+      if (openChip) return show(chip);
+      nameChip(chip, true);
+      void morph(() => {
+        nameChip(chip, false);
+        show(chip);
+      });
+    };
+
+    const close = () => {
+      const chip = openChip;
+      if (!chip) return;
+      openChip = null;
+      void morph(() => {
+        card.remove();
+        chip.setAttribute("aria-expanded", "false");
+        nameChip(chip, true);
+      }).then(() => nameChip(chip, false));
+      chip.focus({ preventScroll: true });
+    };
+
+    const handleClick = (event: MouseEvent) => {
+      const chip = (event.target as Element).closest<HTMLButtonElement>(
+        "[data-chip]",
+      );
+      if (!chip) return;
+      if (chip === openChip) return close();
+      open(chip);
+    };
+
+    // Like a popover: a press outside the card and chips, or Escape, closes it.
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!openChip) return;
+      if ((event.target as Element).closest("[data-chip],[role=dialog]"))
+        return;
+      close();
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !openChip) return;
+      event.preventDefault();
+      close();
+    };
+
+    host.addEventListener("click", handleClick);
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    window.addEventListener("keydown", handleKeyDown);
+    // A reflow moves the chip out from under the card.
+    window.addEventListener("resize", close);
+    teardown = () => {
+      host.removeEventListener("click", handleClick);
+      document.removeEventListener("pointerdown", handlePointerDown, true);
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", close);
+      card.remove();
+    };
+  };
+
+  document.addEventListener("astro:page-load", setup);
+  document.addEventListener("astro:before-swap", () => teardown?.());
+</script>
